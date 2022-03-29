@@ -56,7 +56,7 @@ Besides its educational value, we will learn how robust the methods are.
 
 ## Ethical, Legal, and Social Issues
 
-This is an open source project based on data an from open access article distributed under the terms of the Creative Commons Attribution 4.0
+This is an open source project based on data from an open access article distributed under the terms of the Creative Commons Attribution 4.0
 International license.
 
 ## References
