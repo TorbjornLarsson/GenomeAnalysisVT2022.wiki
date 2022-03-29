@@ -1,0 +1,73 @@
+# Genome Analysis VT2022
+
+## Overview
+
+### Goals
+* The project aim for expression data on functional roles in a metagenome assembly.
+* If there is time, test new vertically inherited protein set for phylogeny by merging into database.
+
+### Questions and hypotheses
+* How will running a metagenome subset turn out? Any attempt to early answer depends on heterogeneity. Using abundance profiling is hard. But we could assume ecological pockets (which is also one of the hypotheses of the paper). Then sample coverage goes as volume. A rough estimate will go as number or samples, so we can expect 2/6 or 1/3 the number of identified species. The paper identified 20 of the bins.
+* The paper use cellular DNA/RNA after lysis. We could possibly look for plasmids, transposons, or viruses. It would be possible but hard.
+
+## Timeline of Major Events
+The course is 2 months long.
+* Based on runtime estimates the basic analysis - until expression - should be finished after 60 % of the allocated time, at the end of April.
+* Presentation uploaded to Studium latest on Wednesday 18th May.
+
+![220328 Analysis time estimates cropped](https://user-images.githubusercontent.com/25792353/160470897-f96cfb86-7f36-4606-a06c-9b6b582207ac.png)
+
+## Data
+
+### Type of biological data
+* We will us soft links to an annotated data folder.
+* rRNA was subtracted from total RNA, mRNA was reverse transcribed to cDNA.
+* DNA is trimmed, RNA is not trimmed.
+*2 samples, differential dead zone/not dead zone samples.
+
+### Type of sequencing data
+* DNA and RNA were sequenced separately, with Illumina HiSeq 2000
+* 100 bp, paired-end reads (180 bp insert size)
+
+## Analyses
+Workflow
+
+![220329 Project workflow](https://user-images.githubusercontent.com/25792353/160625451-6ce2891e-47e2-4dbb-a4cd-5a69c34e563f.png)
+
+### Basic analyses 
+These end with expression analysis to fulfill the project aim. Phylogenetic placement informs annotation (and vice versa), but the analyses can proceed in parallel. Analysis of expression levels is done in BWA, we have no splicing and no read counting for differential analysis due to insufficient resolution.
+
+### Extra analyses 
+These can be done separately as time allows.
+* Abundance of bins is quantified with RPKM (reads per kilobase per million) normalization. Uses BWA.
+* Comparative genomics of bins is done with abundance profiling. Communities should be normalized by taking the size of the genome into account [3].
+* Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically descendant proteins [5].
+
+### Individual analyses
+Here each analysis will get explanations on methods, the results, and short discussions as the project proceeds.
+
+## Project Organization
+
+![Capture](https://user-images.githubusercontent.com/25792353/160576234-360a05e5-22ef-44e1-b2e7-bf3c016681c9.PNG)
+
+## Potential Benefits
+
+Besides its educational value, we will learn how robust the methods are.
+
+## Ethical, Legal, and Social Issues
+
+This is an open source project based on data an from open access article distributed under the terms of the Creative Commons Attribution 4.0
+International license.
+
+## References
+1. Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico “dead zone”. J. Cameron Thrash, Kiley W. Seitz, Brett J. Baker, Ben Temperton, Lauren E. Gillies, Nancy N. Rabalais, Bernard Henrissat, Olivia U. Mason. mBio Vol. 8, No. 5.
+https://journals.asm.org/doi/10.1128/mBio.01017-17
+2. Student Manual 2022.
+3. Abundance profiling of specific gene groups using precomputed gut metagenomes yields novel biological hypotheses.
+Konstantin Yarygin ,Alexander Tyakht,Andrey Larin,Elena Kostryukova,Sergei Kolchenko,Vilgelm Bitner,Dmitry Alexeev. PLOS One.
+https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
+4. JSpeciesWS: a web server for prokaryotic species circumscription based on pairwise genome comparison. Michael Richter, Ramon Rosselló-Móra, Frank Oliver Glöckner, Jörg Peplies. https://academic.oup.com/bioinformatics/article/32/6/929/1744508?login=true
+5. An estimate of the deepest branches of the tree of life from ancient vertically-evolving genes. Edmund R. R. Moody, Tara A. Mahendrarajah, Nina Dombrowski, James W. Clark, Celine Petitjean, Pierre Offre, Gergely J. Szöllősi, Anja Spang, Tom A. Williams. https://elifesciences.org/articles/66695.pdf
+
+## Project log
+
