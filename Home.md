@@ -4,7 +4,7 @@
 
 ### Goals
 * The project aim for expression data on functional roles in a metagenome assembly.
-* If there is time, test new vertically inherited protein set for phylogeny by merging into database.
+* If there is time, test new vertically inherited gene set for phylogeny by merging into database.
 
 ### Questions and hypotheses
 * How will running a metagenome subset turn out? Any attempt to early answer depends on heterogeneity. Using abundance profiling is hard. But we could assume ecological pockets (which is also one of the hypotheses of the paper). Then sample coverage goes as volume. A rough estimate will go as number or samples, so we can expect 2/6 or 1/3 the number of identified species. The paper identified 20 of the bins.
