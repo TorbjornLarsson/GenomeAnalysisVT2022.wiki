@@ -20,7 +20,7 @@ The course is 2 months long.
 ## Data
 
 ### Type of biological data
-* We will us soft links to an annotated data folder.
+* We will use soft links to an annotated data folder.
 * rRNA was subtracted from total RNA, mRNA was reverse transcribed to cDNA.
 * DNA is trimmed, RNA is not trimmed.
 * 2 samples, differential dead zone/not dead zone samples.
