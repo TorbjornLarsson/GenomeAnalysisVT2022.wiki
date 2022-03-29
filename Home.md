@@ -35,10 +35,10 @@ Workflow
 ![220329 Project workflow](https://user-images.githubusercontent.com/25792353/160625451-6ce2891e-47e2-4dbb-a4cd-5a69c34e563f.png)
 
 ### Basic analyses 
-These end with expression analysis to fulfill the project aim. Phylogenetic placement informs annotation (and vice versa), but the analyses can proceed in parallel. Analysis of expression levels is done in BWA, we have no splicing and no read counting for differential analysis due to insufficient resolution.
+These end with expression analysis to fulfill the project aim. Phylogenetic placement informs annotation (and vice versa), but the analyses can proceed in parallel depending on resources. Analysis of expression levels is done in BWA, we have no splicing and no read counting for differential analysis due to insufficient resolution.
 
 ### Extra analyses 
-These can be done separately as time allows.
+These can be done separately as time allows, and run in parallel depending on resources.
 * Abundance of bins is quantified with RPKM (reads per kilobase per million) normalization. Uses BWA.
 * Comparative genomics of bins is done with abundance profiling. Communities should be normalized by taking the size of the genome into account [3]. Uses BWA.
 * Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically evolving genes [5].
