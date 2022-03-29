@@ -40,8 +40,8 @@ These end with expression analysis to fulfill the project aim. Phylogenetic plac
 ### Extra analyses 
 These can be done separately as time allows.
 * Abundance of bins is quantified with RPKM (reads per kilobase per million) normalization. Uses BWA.
-* Comparative genomics of bins is done with abundance profiling. Communities should be normalized by taking the size of the genome into account [3].
-* Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically descendant proteins [5].
+* Comparative genomics of bins is done with abundance profiling. Communities should be normalized by taking the size of the genome into account [3]. Uses BWA.
+* Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically evolving genes [5].
 
 ### Individual analyses
 Here each analysis will get explanations on methods, the results, and short discussions as the project proceeds.
