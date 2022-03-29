@@ -26,8 +26,8 @@ The course is 2 months long.
 * 2 samples, differential dead zone/not dead zone samples.
 
 ### Type of sequencing data
-* DNA and RNA were sequenced separately, with Illumina HiSeq 2000
-* 100 bp, paired-end reads (180 bp insert size)
+* DNA and RNA were sequenced separately, with Illumina HiSeq 2000.
+* 100 bp, paired-end reads (180 bp insert size).
 
 ## Analyses
 Workflow
