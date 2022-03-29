@@ -23,7 +23,7 @@ The course is 2 months long.
 * We will us soft links to an annotated data folder.
 * rRNA was subtracted from total RNA, mRNA was reverse transcribed to cDNA.
 * DNA is trimmed, RNA is not trimmed.
-*2 samples, differential dead zone/not dead zone samples.
+* 2 samples, differential dead zone/not dead zone samples.
 
 ### Type of sequencing data
 * DNA and RNA were sequenced separately, with Illumina HiSeq 2000
