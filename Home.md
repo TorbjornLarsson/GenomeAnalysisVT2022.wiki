@@ -3,7 +3,7 @@
 ## Overview
 
 ### Goals
-* The project aim for expression data on functional roles in a metagenome assembly.
+* The project aim for expression data on functional roles in a metagenome assembly [1].
 * If there is time, test new vertically inherited gene set for phylogeny by merging into database.
 
 ### Questions and hypotheses
@@ -12,10 +12,10 @@
 
 ## Timeline of Major Events
 The course is 2 months long.
-* Based on runtime estimates the basic analysis - until expression - should be finished after 60 % of the allocated time, at the end of April. Some evaluations may be run in parallel with the next analysis.
+* Based on runtime estimates the basic analysis - until expression - should be finished after 60 % of the allocated time, at the end of April. Some evaluations may be run in parallel with the next analysis. The Date analyses comes from cuts, with Expression ended at 60 % of total time. The plan fulfill the deadlines [2].
 * Presentation uploaded to Studium latest on Wednesday 18th May.
 
-![220328 Analysis time estimates cropped](https://user-images.githubusercontent.com/25792353/160470897-f96cfb86-7f36-4606-a06c-9b6b582207ac.png)
+![220401~2](https://user-images.githubusercontent.com/25792353/161271731-30b213d1-68cb-4b41-93d4-73a7ef7f20b6.PNG)
 
 ## Data
 
