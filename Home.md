@@ -59,6 +59,8 @@ Besides its educational value, we will learn how robust the methods are.
 This is an open source project based on data from an open access article distributed under the terms of the Creative Commons Attribution 4.0
 International license.
 
+There are similar public GitHub repositories but those can only be used inspirationally during the course.
+
 ## References
 1. Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico “dead zone”. J. Cameron Thrash, Kiley W. Seitz, Brett J. Baker, Ben Temperton, Lauren E. Gillies, Nancy N. Rabalais, Bernard Henrissat, Olivia U. Mason. mBio Vol. 8, No. 5.
 https://journals.asm.org/doi/10.1128/mBio.01017-17
