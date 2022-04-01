@@ -48,7 +48,7 @@ Here each analysis will get explanations on methods, the results, and short disc
 
 ## Project Organization
 
-![ga_vt2022](https://user-images.githubusercontent.com/25792353/161287437-4c9d330f-5120-4a5b-a374-8eff58c82e56.PNG)
+![ga_vt2022](https://user-images.githubusercontent.com/25792353/161288168-1b719215-f9b9-49d0-a5c3-c7b9e699ec44.PNG)
 
 ## Potential Benefits
 
