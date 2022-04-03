@@ -7,4 +7,4 @@ Data was gathered from the project archive and the SRA accession metadata from t
 Initial read quality control was performed on the DNA trimmed reads as well as the RNA raw reads.
 
 # References
-[1] http://www.ncbi.nlm.nih.gov/sra
+1. http://www.ncbi.nlm.nih.gov/sra
