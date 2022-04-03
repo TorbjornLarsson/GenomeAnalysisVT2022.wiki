@@ -44,6 +44,7 @@ These can be done separately as time allows, and run in parallel depending on re
 * Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically evolving genes [5].
 
 ### Individual analyses
+[Individual analysis](https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#individual-analyses)
 Here each analysis will get explanations on methods, the results, and short discussions as the project proceeds.
 
 ## Project Organization
