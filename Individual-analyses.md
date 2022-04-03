@@ -1,1 +1,0 @@
-Here each analysis will get explanations on methods, the results, and short discussions as the project proceeds.
