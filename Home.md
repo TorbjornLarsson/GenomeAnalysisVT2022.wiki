@@ -43,10 +43,6 @@ These can be done separately as time allows, and run in parallel depending on re
 * Comparative genomics of bins is done with abundance profiling. Communities should be normalized by taking the size of the genome into account [3]. Uses BWA.
 * Refine ID of bins can be done with Blastn, perhaps using a gANI (genome-wide average nucleotide identity) pipeline [4]. A method to try is to augment the Phyloplan database with newly identified vertically evolving genes [5].
 
-### Individual analyses
-[Individual analysis](https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#individual-analyses)
-Here each analysis will get explanations on methods, the results, and short discussions as the project proceeds.
-
 ## Project Organization
 
 ![GenomeAnalysisVT2022](https://user-images.githubusercontent.com/25792353/161431741-0be31557-9d60-4e29-9be9-9b12bd0329da.PNG)
