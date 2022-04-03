@@ -1,0 +1,1 @@
+[Individual analysis](https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#individual-analyses)
