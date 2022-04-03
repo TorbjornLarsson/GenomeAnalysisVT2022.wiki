@@ -70,5 +70,6 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 5. An estimate of the deepest branches of the tree of life from ancient vertically-evolving genes. Edmund R. R. Moody, Tara A. Mahendrarajah, Nina Dombrowski, James W. Clark, Celine Petitjean, Pierre Offre, Gergely J. Szöllősi, Anja Spang, Tom A. Williams. https://elifesciences.org/articles/66695.pdf
 
 ## Project log
-* 220330 Made symbolic links to data repository. Ran FastQC preprocessing.
+* 220330 Made symbolic links to data repository. Tested and ran FastQC preprocessing with latest FastQC module not in development, from the command line.
 * 220401 Added detail to timeline and checked that it could fulfill the deadlines.
+* 220403 Uploaded SRA accession metadata on .csv format, the first analysis code and the analysis results.
