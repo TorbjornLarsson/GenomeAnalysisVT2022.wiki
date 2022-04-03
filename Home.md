@@ -48,7 +48,7 @@ Here each analysis will get explanations on methods, the results, and short disc
 
 ## Project Organization
 
-![ga_vt2022](https://user-images.githubusercontent.com/25792353/161288168-1b719215-f9b9-49d0-a5c3-c7b9e699ec44.PNG)
+![GenomeAnalysisVT2022](https://user-images.githubusercontent.com/25792353/161431741-0be31557-9d60-4e29-9be9-9b12bd0329da.PNG)
 
 ## Potential Benefits
 
