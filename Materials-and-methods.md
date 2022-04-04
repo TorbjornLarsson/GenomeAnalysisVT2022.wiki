@@ -19,6 +19,7 @@ The analysis results in a html file as well as a zip file which includes a data 
 ### Raw RNA reads
 
 ![per_base_quality](https://user-images.githubusercontent.com/25792353/161518174-6619ebce-740d-4bc4-ae4e-2cb75573b64e.png)
+_RR4342137.1_fastqc per base quality_
 
 ## Questions
 - How is the quality of your data?
