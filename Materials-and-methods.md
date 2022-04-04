@@ -10,7 +10,7 @@ We need to assess the data and its quality of the data before further processing
 
 The paired _1 and _2 reads, whether DNA trimmed reads or RNA raw reads, fastq format files comes with rows of sequencing pipeline base caller base base calls and estimates of the Illumina sequencer base calling quality. The quality estimates are ASCII coded values of Phred quality scores. 
 
-Files of this format can be run through software such as FastQC which provides a set of analyses of the quality of such short read information. As this was a first fast run while setting up the project no batch script or multiple threads were run.
+Files of this format can be run through software such as FastQC [2] which provides a set of analyses of the quality of such short read information. As this was a first fast run while setting up the project no batch script or multiple threads were run.
 
 `fastqc [paired read file].fastq.gz -o [result folder]/`
 
@@ -41,3 +41,4 @@ The per sequence GC content is spread over the convolution of the population GC 
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
+2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
