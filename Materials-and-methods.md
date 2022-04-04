@@ -18,7 +18,7 @@ The analysis results in a html file as well as a zip file which includes a data 
 
 ### Raw RNA reads
 
-![per_base_quality](https://user-images.githubusercontent.com/25792353/161518174-6619ebce-740d-4bc4-ae4e-2cb75573b64e.png)
+![RR4342137 1_fastqc_per_base_quality](https://user-images.githubusercontent.com/25792353/161604202-b021f54a-3c4b-4535-b050-ba3179c8d4a2.png)
 _RR4342137.1_fastqc per base quality_
 
 None of the raw reads were flagged for poor quality. Since they are contaminated by primer and adapter sequences which will be trimmed in the next pre processing step we can't say much more.
@@ -29,7 +29,7 @@ The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAG
 ### Trimmed DNA reads
 
 ![RR4342129_1 paired trimmed_fastqc per base quality](https://user-images.githubusercontent.com/25792353/161603031-a6d903b7-f45b-4d2a-b6ae-2819a1e56c5f.png)
-
+_RR4342129_1.paired.trimmed_fastqc per base quality_
 
 ## Questions
 - How is the quality of your data?
