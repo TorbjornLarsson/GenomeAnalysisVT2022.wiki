@@ -24,6 +24,7 @@ _RR4342137.1_fastqc per base quality_
 None of the raw reads were flagged for poor quality. Since they are contaminated by primer and adapter sequences which will be trimmed in the next pre processing step we can't say much more.
 
 The _1 reads were dominantly overrepresented by the 49 bp [base pair] AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG TruSeq Adapter sequence.
+This is then the 3' sequence end [3].
 
 The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC Illumina Single End PCR Primer 1 sequence.
 
@@ -39,6 +40,10 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
+Trimming is not trivial with balances between quality and downstream analysis time [4], but before we proceed we should assess if the project quality would be affected by further trimming. Running the suggested trimming software which uses a window based algorithm cutting at the 3' read end and would not affect the initial 8 bp of reads.
+
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+3. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
+4. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
