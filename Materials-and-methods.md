@@ -21,6 +21,13 @@ The analysis results in a html file as well as a zip file which includes a data 
 ![per_base_quality](https://user-images.githubusercontent.com/25792353/161518174-6619ebce-740d-4bc4-ae4e-2cb75573b64e.png)
 _RR4342137.1_fastqc per base quality_
 
+None of the raw reads were flagged for poor quality. Since they are contaminated by adapter sequences which will be trimmed in the next pre processing step we can't say much more.
+
+The _1 reads were dominantly overrepresented by the AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG	17518	1.3426985496893507	TruSeq Adapter, Index 1 (100% over 49bp) adapter sequence [RR4342137.1.fastq.gz] and AGATCGGAAGAGCACACGTCTGAACTCCAGTCACTTAGGCATCTCGTATG	22994	1.8955681593352238	TruSeq Adapter, Index 3 (100% over 49bp) [RR4342139.1.fastq.gz].
+
+The _2 reads were dominantly overerepresented by the AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC	15953	1.2227463159718124	Illumina Single End PCR Primer 1 (100% over 50bp) [RR4342137.2.fastq.gz] and the AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC	19434	1.602090615313592	Illumina Single End PCR Primer 1 (100% over 50bp) [RR4342139.2.fastq.gz]
+ 
+
 ## Questions
 - How is the quality of your data?
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
