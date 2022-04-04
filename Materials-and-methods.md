@@ -23,7 +23,7 @@ _RR4342137.1_fastqc per base quality_
 
 None of the raw reads were flagged for poor quality. Since they are contaminated by primer and adapter sequences which will be trimmed in the next pre processing step we can't say much more.
 
-The _1 reads were dominantly overrepresented by the 49 bp AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG TruSeq Adapter sequence.
+The _1 reads were dominantly overrepresented by the 49 bp [base pair] AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG TruSeq Adapter sequence.
 
 The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC Illumina Single End PCR Primer 1 sequence.
 
@@ -32,10 +32,12 @@ The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAG
 ![RR4342129_1 paired trimmed_fastqc per base quality](https://user-images.githubusercontent.com/25792353/161603031-a6d903b7-f45b-4d2a-b6ae-2819a1e56c5f.png)
 _RR4342129_1.paired.trimmed_fastqc per base quality_
 
-## Questions
-- How is the quality of your data?
-- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+The trimmed reads show a constant per base sequence content after the first 8 bp, attesting to a generally good quality of the reads. Here we can study the GC content of the samples. 
 
+![RR4342129_1 paired trimmed_fastqc per_sequence_gc_content](https://user-images.githubusercontent.com/25792353/161607514-3489de02-f5d5-4fff-b5f1-16aaca11e62c.png)
+_RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
+
+The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
