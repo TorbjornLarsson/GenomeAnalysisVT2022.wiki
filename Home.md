@@ -3,7 +3,7 @@
 ## Overview
 
 ### Goals
-* The project aim for expression data on functional roles in a metagenome assembly [1].
+* The project aim for expression data on functional roles in a metagenome assembly [1], under the constraints and with advice in the course manual [2].
 * If there is time, test new vertically inherited gene set for phylogeny by merging into database.
 
 ### Questions and hypotheses
