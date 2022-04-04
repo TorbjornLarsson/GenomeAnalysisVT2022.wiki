@@ -12,6 +12,8 @@ The paired _1 and _2 reads, whether DNA trimmed reads or RNA raw reads, fastq fo
 
 Files of this format can be run through software such as FastQC which provides a set of analyses of the quality of such short read information.
 
+`fastqc [paired read file].fastq.gz -o [result folder]/` 
+
 ## Questions
 - How is the quality of your data?
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
