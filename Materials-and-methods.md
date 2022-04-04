@@ -40,7 +40,7 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
-Trimming is not trivial with balances between quality and downstream analysis time [4], but before we proceed we should assess if the project quality would be affected by further trimming. Running the suggested trimming software which uses a window based algorithm cutting at the 3' read end and would not affect the initial 8 bp of reads.
+Trimming is not trivial with balances between quality and downstream analysis time [4], but before we proceed we should assess if the project quality would be affected by further trimming. Running the suggested trimming software which uses a window based algorithm cutting at the 3' read end [4] would not affect the initial 8 bp of reads.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
