@@ -10,9 +10,15 @@ We need to assess the data and its quality of the data before further processing
 
 The paired _1 and _2 reads, whether DNA trimmed reads or RNA raw reads, fastq format files comes with rows of sequencing pipeline base caller base base calls and estimates of the Illumina sequencer base calling quality. The quality estimates are ASCII coded values of Phred quality scores. 
 
-Files of this format can be run through software such as FastQC which provides a set of analyses of the quality of such short read information.
+Files of this format can be run through software such as FastQC which provides a set of analyses of the quality of such short read information. More threads can be used than in the basic command, as can batch scripts.
 
-`fastqc [paired read file].fastq.gz -o [result folder]/` 
+`fastqc [paired read file].fastq.gz -o [result folder]/`
+
+The analysis results in a html file as well as a zip file which includes a data report text file. The reads were similar in between samples and paired ends, examples are shown.
+
+### Raw RNA reads
+
+![per_base_quality](https://user-images.githubusercontent.com/25792353/161518174-6619ebce-740d-4bc4-ae4e-2cb75573b64e.png)
 
 ## Questions
 - How is the quality of your data?
