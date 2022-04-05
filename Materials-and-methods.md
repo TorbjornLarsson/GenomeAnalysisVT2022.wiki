@@ -41,13 +41,12 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
 ### Trimming
-Trimming is not trivial with balances between quality and downstream analysis time [5], but before we proceed we should assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [5] uses a window based algorithm aimed at cutting at the 3' read end which would not affect the initial 8 bp of reads. The standard trim method should suffice in most cases, so there is no obvious problem here.
+Trimming is not trivial with balances between quality and downstream analysis time [6]. Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end which would not affect the initial 8 bp of reads. The standard trim method should suffice in most cases, so there is no obvious problem here.
 
 C/P:
 
 Notes:
-- Trimmomatic will perform the different filtering steps in the same order
-as specified on the command line. In this case the order of the
+- Trimmomatic will perform the different filtering steps in the same order as specified on the command line. In this case the order of the
 settings is important!
 
 To think about:
@@ -60,6 +59,6 @@ To think about:
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 3. FastQC/0.11.8
-3. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
-4. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
-5. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+4. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
+5. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
+6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
