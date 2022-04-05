@@ -10,11 +10,11 @@ We need to assess the data and its quality of the data before further processing
 
 The paired _1 and _2 reads, whether DNA trimmed reads or RNA raw reads, fastq format files comes with rows of sequencing pipeline base caller base base calls and estimates of the Illumina sequencer base calling quality. The quality estimates are ASCII coded values of Phred quality scores. 
 
-Files of this format can be run through software such as FastQC [2] which provides a set of analyses of the quality of such short read information. As this was a first fast run while setting up the project no batch script or multiple threads were run.
+Files of this format can be run through software such as FastQC [2] which provides a set of analyses of the quality of such short read information. This was a first fast run while setting up the project and no multiple threads or batch script were run.
 
 `fastqc [paired read file].fastq.gz -o [result folder]/`
 
-The analysis results in a html file as well as a zip file which includes a data report text file. The reads were similar in between samples and paired ends, examples are shown.
+The analysis [3] results in a html file as well as a zip file which includes a data report text file. The reads were similar in between samples and paired ends, examples are shown.
 
 ### Raw RNA reads
 
@@ -24,7 +24,7 @@ _RR4342137.1_fastqc per base quality_
 None of the raw reads were flagged for poor quality. Since they are contaminated by primer and adapter sequences which will be trimmed in the next pre processing step we can't say much more.
 
 The _1 reads were dominantly overrepresented by the 49 bp [base pair] AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG TruSeq Adapter sequence.
-This is then the 3' sequence end [3].
+This is then the 3' sequence end [4].
 
 The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC Illumina Single End PCR Primer 1 sequence.
 
@@ -41,11 +41,25 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
 ### Trimming
-Trimming is not trivial with balances between quality and downstream analysis time [4], but before we proceed we should assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [5] uses a window based algorithm aimed at cutting at the 3' read end which would not affect the initial 8 bp of reads. The standard trim method should suffice in most cases, so there is no obvious problem here.
+Trimming is not trivial with balances between quality and downstream analysis time [5], but before we proceed we should assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [5] uses a window based algorithm aimed at cutting at the 3' read end which would not affect the initial 8 bp of reads. The standard trim method should suffice in most cases, so there is no obvious problem here.
+
+C/P:
+
+Notes:
+- Trimmomatic will perform the different filtering steps in the same order
+as specified on the command line. In this case the order of the
+settings is important!
+
+To think about:
+- How many reads have been discarded after trimming?
+- How can this affect your future analyses and results?
+- How is the quality of your data after trimming?
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+3. FastQC/0.11.8
 3. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
 4. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
 5. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
