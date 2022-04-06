@@ -41,17 +41,26 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
 ### Trimming
-Trimming is not trivial with balances between quality and downstream analysis time [6]. Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end which would not affect the initial 8 bp of reads. The standard trim method should suffice in most cases, so there is no obvious problem here.
+Trimming is not trivial with balances between quality and downstream analysis time [5]. 
 
-C/P:
+Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method should suffice in most cases, so there is no obvious problem here.
 
-Notes:
-- Trimmomatic will perform the different filtering steps in the same order as specified on the command line. In this case the order of the
-settings is important!
+We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as follow the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
-To think about:
-- How many reads have been discarded after trimming?
-- How can this affect your future analyses and results?
+Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the DNA reads. To save time the adapter was fetched from the Trimmomatic git [10].
+
+The code below shows the Trimmomatic call in the bash script. By comparison with the DNA reads it became obvious that the resulting _P output files are the paired reads.
+ 
+`trimmomatic PE -version -threads 2 -trimlog /home/tola2495/GenomeAnalysisVT2022/analyses/01_preprocessing/rna/02_trimming/RR4342137trimLogFile -summary /home/tola2495/GenomeAnalysisVT2022/analyses/01_preprocessing/rna/02_trimming/RR4342137statsSummaryFile \
+/home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.1.fastq.gz /home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.2.fastq.gz -baseout /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/rna/RR4342137.paired.trimmed.fq.gz \
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:20 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:50 AVGQUAL:20 MAXINFO:50:0.5`
+
+Filter sequence is in order of the options, the adapter trim [ILLUMINACLIP] is followed by cutting bases of the start [LEADING] and end [TRAILING] of the read if below a threshold quality which is followed by an 5'-3' sliding trimming window [SLIDINGWINDOW] analysis targeting the 3' end before final trim. The following MINLEN/MAXLENGTH trimming, as well as AVGQUAL threshold and MAXINFO adaptive quality trimmer were set analogous to the paper trimming by resulting length and quality of the read.
+
+RR4342137statsSummaryfile shows that 24.95 % of the 1304686 input reads were dropped, and RR4342139statsSummaryfile shows that 32.38 % of the 1213040 input reads were dropped. The expectation from the initial quality analysis was that the two samples were not too dissimilar, and the trim report and the trim result was as expected.
+
+
+
 - How is the quality of your data after trimming?
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
@@ -62,4 +71,7 @@ To think about:
 4. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
 5. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
 6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
-7. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
+7. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
+8. https://dnatech.genomecenter.ucdavis.edu/faqs/when-should-i-trim-my-illumina-reads-and-how-should-i-do-it/
+9. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
+10. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
