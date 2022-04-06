@@ -49,7 +49,7 @@ We should also ask if trimming the RNA reads is necessary. Mapping software can 
 
 Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the DNA reads. To save time the adapter was fetched from the Trimmomatic git [10].
 
-The code below shows the Trimmomatic call in the bash script. By comparison with the DNA reads it became obvious that the resulting _P output files are the paired reads.
+The code below shows the Trimmomatic call in the bash script. By comparison with the DNA reads it became obvious that the resulting _1/2P_ output files are the paired reads.
  
 `trimmomatic PE -version -threads 2 -trimlog /home/tola2495/GenomeAnalysisVT2022/analyses/01_preprocessing/rna/02_trimming/RR4342137trimLogFile -summary /home/tola2495/GenomeAnalysisVT2022/analyses/01_preprocessing/rna/02_trimming/RR4342137statsSummaryFile \
 /home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.1.fastq.gz /home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.2.fastq.gz -baseout /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/rna/RR4342137.paired.trimmed.fq.gz \
