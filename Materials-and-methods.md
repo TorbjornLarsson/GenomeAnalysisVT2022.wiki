@@ -45,7 +45,7 @@ Trimming is not trivial with balances between quality and downstream analysis ti
 
 Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method should suffice in most cases, so there is no obvious problem here.
 
-We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as better comprable to the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
+We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as comparable to the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
 Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the DNA reads. To save time the adapter was fetched from the Trimmomatic git [10].
 
