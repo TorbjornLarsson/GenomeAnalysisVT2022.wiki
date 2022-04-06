@@ -62,3 +62,4 @@ To think about:
 4. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
 5. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
 6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+7. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
