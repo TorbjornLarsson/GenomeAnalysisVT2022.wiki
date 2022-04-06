@@ -47,7 +47,7 @@ Before we proceed we should first assess if the project quality would be affecte
 
 We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as comparable to the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
-Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the DNA reads. To save time the adapter was fetched from the Trimmomatic git [10].
+Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the raw reads. To save time the adapter was fetched from the Trimmomatic git [10].
 
 The code below shows the Trimmomatic call in the bash script. By comparing the quality reports it became obvious that the resulting _1/2P output files correspond to the DNA paired.trimmed DNA reads.
  
