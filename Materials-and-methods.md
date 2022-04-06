@@ -74,9 +74,7 @@ In general the trimming has tightened the quality and length distributions as we
 
 The main difference to the trimmed DNA samples is that resulting reads have overrepresented and duplicated sequences. This should be remaining rRNA contamination that wasn't removed by Ribo-Zero kit treatment. There is also residual adapter sequences indicating that despite the hard trimming there are remaining quality issues compared to the DNA reads. Those residuals are mostly prominent in the unpaired read samples and should not be a problem. 
 
-The question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than alloted time allows to explore the quality effects.
-
-The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads.
+The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than alloted time allows to explore the quality effects.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
