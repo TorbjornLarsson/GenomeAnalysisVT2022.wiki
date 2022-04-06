@@ -55,7 +55,7 @@ The code below shows the Trimmomatic call in the bash script. By comparing the q
 /home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.1.fastq.gz /home/tola2495/GenomeAnalysisVT2022/data/raw_data/rna_untrimmed/RR4342137.2.fastq.gz -baseout /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/rna/RR4342137.paired.trimmed.fq.gz \
 ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:20 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:50 AVGQUAL:20 MAXINFO:50:0.5`
 
-Filter sequence is in order of the options, the adapter trim [ILLUMINACLIP] is followed by cutting bases of the start [LEADING] and end [TRAILING] of the read if below a threshold quality which is followed by an 5'-3' sliding trimming window [SLIDINGWINDOW] analysis targeting the 3' end before final trim. The following MINLEN, AVGQUAL threshold and MAXINFO adaptive quality trimming were set analogous to the paper trimming by resulting length and quality of the read.
+Filter sequence is in order of the options, the adapter trim [ILLUMINACLIP] is followed by cutting bases of the start [LEADING] and end [TRAILING] of the read if below a threshold quality which is followed by an 5'-3' sliding trimming window [SLIDINGWINDOW] analysis targeting the 3' end before final trim. Those parameters as well as the following MINLEN, AVGQUAL threshold and MAXINFO adaptive quality trimming parameters were set analogous to the paper trimming by resulting length and quality of the read.
 
 RR4342137statsSummaryfile shows that 24.95 % of the 1304686 input reads were dropped, and RR4342139statsSummaryfile shows that 32.38 % of the 1213040 input reads were dropped. 
 
