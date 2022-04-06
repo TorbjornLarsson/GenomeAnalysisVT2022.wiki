@@ -70,3 +70,4 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 * 220330 Made symbolic links to data repository. Tested and ran FastQC preprocessing with latest FastQC module not in development, from the command line.
 * 220401 Added detail to timeline and checked that it could fulfill the deadlines.
 * 220403 Uploaded SRA accession metadata on .csv format, the first analysis code and the analysis results.
+* 220405 Trimming is done, code and data uploaded.
