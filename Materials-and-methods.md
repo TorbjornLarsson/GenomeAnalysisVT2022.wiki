@@ -40,12 +40,12 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
-### Trimming
+## Trimming
 Trimming is not trivial with balances between quality and downstream analysis time [5]. 
 
 Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method should suffice in most cases, so there is no obvious problem here.
 
-We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as follow the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
+We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as better comprable to the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
 Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the DNA reads. To save time the adapter was fetched from the Trimmomatic git [10].
 
@@ -57,12 +57,24 @@ ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:20 TRAILING:20 SLIDINGWINDOW:4:20 MIN
 
 Filter sequence is in order of the options, the adapter trim [ILLUMINACLIP] is followed by cutting bases of the start [LEADING] and end [TRAILING] of the read if below a threshold quality which is followed by an 5'-3' sliding trimming window [SLIDINGWINDOW] analysis targeting the 3' end before final trim. The following MINLEN/MAXLENGTH trimming, as well as AVGQUAL threshold and MAXINFO adaptive quality trimmer were set analogous to the paper trimming by resulting length and quality of the read.
 
-RR4342137statsSummaryfile shows that 24.95 % of the 1304686 input reads were dropped, and RR4342139statsSummaryfile shows that 32.38 % of the 1213040 input reads were dropped. The expectation from the initial quality analysis was that the two samples were not too dissimilar, and the trim report and the trim result was as expected.
+RR4342137statsSummaryfile shows that 24.95 % of the 1304686 input reads were dropped, and RR4342139statsSummaryfile shows that 32.38 % of the 1213040 input reads were dropped. 
 
+### Trimmed RNA reads
+The expectation from the initial quality analysis was that the two samples were not too dissimilar, and the trim report and the trim result was as expected.
 
+![per_base_quality](https://user-images.githubusercontent.com/25792353/162052809-234fcfbf-c8c0-42ef-a0fe-0407245a1faf.png)
 
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+_RR4342137.paired.trimmed_1P_fastqc per base quality_
+
+![per_sequence_gc_content](https://user-images.githubusercontent.com/25792353/162053762-096cce24-c402-41ac-99e7-f66704546ab0.png)
+
+_RR4342137.paired.trimmed_1P_fastqc per_sequence_gc_content_
+
+In general the trimming has tightened the quality and length distributions as we expected the trimming software to do.
+
+The main difference to the trimmed DNA samples is that resulting reads have overrepresented and duplicated sequences. This should be remaining rRNA contamination that wasn't removed by Ribo-Zero kit treatment. There is also residual adapter sequences indicating that despite the hard trimming there are remaining quality issues compared to the DNA reads, but those residuals are mostly prominent in the unpaired read samples and should not be a problem. 
+
+The much more initially heterogeneous and later chemically treated RNA reads cannot be expected to have as good quality.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
