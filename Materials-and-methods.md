@@ -45,9 +45,9 @@ Trimming is not trivial with balances between quality and downstream analysis ti
 
 Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method should suffice in most cases, so there is no obvious problem here.
 
-We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it will be educational as well as comparable to the paper to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
+We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it is generally recommended [9] and it will will be educational to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
-Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the raw reads. To save time the adapter was fetched from the Trimmomatic git [10].
+Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [10], which is also the overrepresented sequence in the raw reads. To save time the adapter was fetched from the Trimmomatic git [11].
 
 The code below shows the Trimmomatic call in the bash script. By comparing the quality reports it became obvious that the resulting _1/2P output files correspond to the DNA paired.trimmed DNA reads.
  
@@ -85,5 +85,6 @@ The initially more heterogeneous and later more chemically treated RNA reads can
 6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
 7. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
 8. https://dnatech.genomecenter.ucdavis.edu/faqs/when-should-i-trim-my-illumina-reads-and-how-should-i-do-it/
-9. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
-10. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
+9. https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004393&type=printable
+10. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
+11. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
