@@ -85,10 +85,12 @@ Megahit is an assembler that iterates over several k-mer lengths and is consider
 
 The code below shows the Megahit call in the bash script. Two threads were used, the --kmin-1pass option reduces memory usage and analysis time and the k-mer list is as described above.
 
-```megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \
+```
+megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \
 -1 /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/dna/RR4342129_1.paired.trimmed.fastq.gz \
 -2 /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/dna/RR4342129_2.paired.trimmed.fastq.gz \
--o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342129_dna_assembly.megahit_asm # 2 paired-end libraries```
+-o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342129_dna_assembly.megahit_asm # 2 paired-end libraries
+```
 
 `megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \`
 
