@@ -77,7 +77,11 @@ The main difference to the trimmed DNA samples is that resulting reads have over
 The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than alloted time allows to explore the quality effects.
 
 ## DNA assembly
-After trimming and quality control we can proceed to DNA paired-end read assembly. The metagenome assembler Megahit runs kmers iteratively, and for 
+After trimming and quality control we can proceed to DNA paired-end read assembly. 
+
+Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
+
+Megahit is an assembler that iterate over several k-mer lengths and considered the most efficient de novo assembler. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [12] use a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -91,3 +95,4 @@ After trimming and quality control we can proceed to DNA paired-end read assembl
 9. https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004393&type=printable
 10. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
 11. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
+12. https://journals.asm.org/doi/10.1128/mBio.01017-17
