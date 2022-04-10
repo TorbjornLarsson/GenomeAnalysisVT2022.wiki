@@ -100,7 +100,14 @@ megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \`
 -2 /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/dna/RR4342133_2.paired.trimmed.fastq.gz \`
 -o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm # 2 paired-end libraries
 ```
+### Assembly result
+220410_RR4342129_dna_assembly.megahit_asm
+Run time 02:17:02
+161952 contigs, total 123859441 bp, min 200 bp, max 131335 bp, avg 764 bp, N50 824 bp
 
+220410_RR4342133_dna_assembly.megahit_asm
+Run time 03:08:09
+166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
