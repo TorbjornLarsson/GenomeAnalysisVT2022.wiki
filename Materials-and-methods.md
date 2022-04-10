@@ -76,6 +76,9 @@ The main difference to the trimmed DNA samples is that resulting reads have over
 
 The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than alloted time allows to explore the quality effects.
 
+## DNA assembly
+After trimming and quality control we can proceed to DNA paired-end read assembly. The metagenome assembler Megahit runs kmers iteratively, and for 
+
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
