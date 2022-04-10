@@ -79,7 +79,7 @@ The initially more heterogeneous and later more chemically treated RNA reads can
 ## DNA assembly
 After trimming and quality control we can proceed to DNA paired-end read assembly. 
 
-Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
+Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, now between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
 
 Megahit is an assembler that iterate over several k-mer lengths and considered the most efficient de novo assembler. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [12] use a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
 
