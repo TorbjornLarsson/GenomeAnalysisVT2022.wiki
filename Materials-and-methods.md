@@ -121,7 +121,7 @@ Defaults:
     --max-tip-len            <int>          remove tips less than this value [2*k]
     --cleaning-rounds        <int>          number of rounds for graph cleanning [5]
 
-These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. Chimeric paired-end reads are minimized by demanding --prune-depth at least 2 [default]. We can therefore proceed with this assembly for evaluation.
+These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. Chimeric paired-end reads should be minimized by demanding --prune-depth at least 2 [default]. We can therefore proceed with this assembly for evaluation.
 
 Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Read recruitment -  see how well the reads that went into the assembly recruit back to it.
