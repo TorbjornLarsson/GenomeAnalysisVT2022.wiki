@@ -162,7 +162,7 @@ map back to the reference genomes.
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
-3. FastQC/0.11.8
+* FastQC/0.11.8
 4. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
 5. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
 6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
@@ -173,5 +173,7 @@ map back to the reference genomes.
 11. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
 12. https://academic.oup.com/bib/article/20/4/1140/4075034
 13. https://journals.asm.org/doi/10.1128/mBio.01017-17
-trimmomatic/0.39
-MEGAHIT v1.2.9
+
+* Metadata: Sample collection & Processing information 
+* trimmomatic/0.39
+* MEGAHIT v1.2.9
