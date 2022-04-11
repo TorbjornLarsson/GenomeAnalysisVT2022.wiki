@@ -111,7 +111,7 @@ Run time 03:08:09
 
 These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. We can therefore proceed with this assembly for evaluation.
 
-Suggested evaluation:
+Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Read recruitment -  see how well the reads that went into the assembly recruit back to it.
 - Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
 - Visualize a contig graph using Bandage [ https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph ].
