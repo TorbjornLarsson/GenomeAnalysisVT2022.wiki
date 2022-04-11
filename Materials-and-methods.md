@@ -109,7 +109,19 @@ Run time 02:17:02
 Run time 03:08:09
 166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
-These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. We can therefore proceed with this assembly for evaluation.
+Defaults:
+    --bubble-level           <int>          intensity of bubble merging (0-2), 0 to disable [2]
+    --merge-level            <l,s>          merge complex bubbles of length <= l*kmer_size and similarity >= s [20,0.95]
+    --prune-level            <int>          strength of low depth pruning (0-3) [2]
+    --prune-depth            <int>          remove unitigs with avg kmer depth less than this value [2]
+    --disconnect-ratio       <float>        disconnect unitigs if its depth is less than this ratio times
+                                            the total depth of itself and its siblings [0.1]
+    --low-local-ratio        <float>        remove unitigs if its depth is less than this ratio times
+                                            the average depth of the neighborhoods [0.2]
+    --max-tip-len            <int>          remove tips less than this value [2*k]
+    --cleaning-rounds        <int>          number of rounds for graph cleanning [5]
+
+These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. Chimeric reads are minimized by demanding --prune-depth at least 2 [default]. We can therefore proceed with this assembly for evaluation.
 
 Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Read recruitment -  see how well the reads that went into the assembly recruit back to it.
