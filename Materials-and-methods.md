@@ -109,6 +109,15 @@ Run time 02:17:02
 Run time 03:08:09
 166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
+These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. We can therefore proceed with this assembly for evaluation.
+
+Suggested evaluation:
+- Read recruitment -  see how well the reads that went into the assembly recruit back to it.
+- Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
+- Visualize a contig graph using Bandage [ https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph ].
+- Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ].
+
+
 To think about:
 - What information can you get from the plots and reports given by the assembler (if
 you get any)?
@@ -152,3 +161,5 @@ map back to the reference genomes.
 11. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
 12. https://academic.oup.com/bib/article/20/4/1140/4075034
 13. https://journals.asm.org/doi/10.1128/mBio.01017-17
+trimmomatic/0.39
+MEGAHIT v1.2.9
