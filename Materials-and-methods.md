@@ -126,7 +126,7 @@ These results are both comparable to the Megahit example of an assembly [ https:
 Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
 - Visualize a contig graph using Bandage [ https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph ].
-- Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]. This will do read recruitment to see how well the reads that went into the assembly recruit back to it, and will suppress chimeric reads.
+- Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]. This will do read recruitment to see how well the reads that went into the assembly recruit back to it, and should suppress chimeric reads.
 
 
 
