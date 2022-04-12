@@ -45,7 +45,7 @@ The per sequence GC content is spread over the convolution of the population GC 
 ## Trimming
 Trimming is not trivial with balances between quality and downstream analysis time [5]. 
 
-Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method should suffice in most cases, so there is no obvious problem here.
+Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method which includes adapter trimming and quality trimming should suffice in most cases, so there is no obvious problem here.
 
 We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it is generally recommended [9] and it will will be educational to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
