@@ -137,7 +137,8 @@ metaquast.py -t 2 -L --circos -o /home/tola2495/GenomeAnalysisVT2022/analyses/02
 
 The main output is the table summary heatmap. Of interesting figures we can look at the read recruitment curve, the sample GC content comparison and an example of an Icarus reference alignment plot.
 
-![220413_metaquast_results_table](https://user-images.githubusercontent.com/25792353/163599681-1e19a3ae-7c00-4505-89b0-8363e4d7d137.PNG)
+![220413_metaquast_results_table_1](https://user-images.githubusercontent.com/25792353/163604296-49a55504-cc44-4e7d-bab0-e57437dec988.PNG)
+![220413_metaquast_results_table_2](https://user-images.githubusercontent.com/25792353/163604320-502e3933-39d1-4db4-8bd2-3ebb974ee844.PNG)
 
 _Results table_
 
