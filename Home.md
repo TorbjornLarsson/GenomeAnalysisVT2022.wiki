@@ -29,6 +29,10 @@ The course is 2 months long.
 * DNA and RNA were sequenced separately, with Illumina HiSeq 2000.
 * 100 bp, paired-end reads (180 bp insert size).
 
+## Type of metadata
+* Sample accession and type
+* Software versions and default parameters
+
 ## Analyses
 Workflow
 
@@ -60,11 +64,15 @@ International license.
 1. Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico “dead zone”. J. Cameron Thrash, Kiley W. Seitz, Brett J. Baker, Ben Temperton, Lauren E. Gillies, Nancy N. Rabalais, Bernard Henrissat, Olivia U. Mason. mBio Vol. 8, No. 5.
 https://journals.asm.org/doi/10.1128/mBio.01017-17
 2. Student Manual 2022.
-3. Abundance profiling of specific gene groups using precomputed gut metagenomes yields novel biological hypotheses.
+3. Current challenges and best-practice protocols for microbiome analysis. Richa Bharti, Dominik G Grimm. Briefings in Bioinformatics, Volume 22, Issue 1, January 2021, Pages 178–193, https://doi.org/10.1093/bib/bbz155.
+4. https://github.com/grimmlab/MicrobiomeBestPracticeReview
+5. Metagenomic assembly through the lens of validation: recent advances in assessing and improving the quality of genomes assembled from metagenomes. Nathan D Olson, Todd J Treangen, Christopher M Hill, Victoria Cepeda-Espinoza, Jay Ghurye, Sergey Koren, Mihai Pop.
+Briefings in Bioinformatics, Volume 20, Issue 4, July 2019, Pages 1140–1150, https://doi.org/10.1093/bib/bbx098.
+6. Abundance profiling of specific gene groups using precomputed gut metagenomes yields novel biological hypotheses.
 Konstantin Yarygin, Alexander Tyakht, Andrey Larin, Elena Kostryukova, Sergei Kolchenko, Vilgelm Bitner, Dmitry Alexeev. PLOS One.
 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
-4. JSpeciesWS: a web server for prokaryotic species circumscription based on pairwise genome comparison. Michael Richter, Ramon Rosselló-Móra, Frank Oliver Glöckner, Jörg Peplies. https://academic.oup.com/bioinformatics/article/32/6/929/1744508?login=true
-5. An estimate of the deepest branches of the tree of life from ancient vertically-evolving genes. Edmund R. R. Moody, Tara A. Mahendrarajah, Nina Dombrowski, James W. Clark, Celine Petitjean, Pierre Offre, Gergely J. Szöllősi, Anja Spang, Tom A. Williams. https://elifesciences.org/articles/66695.pdf
+7. JSpeciesWS: a web server for prokaryotic species circumscription based on pairwise genome comparison. Michael Richter, Ramon Rosselló-Móra, Frank Oliver Glöckner, Jörg Peplies. https://academic.oup.com/bioinformatics/article/32/6/929/1744508?login=true
+8. An estimate of the deepest branches of the tree of life from ancient vertically-evolving genes. Edmund R. R. Moody, Tara A. Mahendrarajah, Nina Dombrowski, James W. Clark, Celine Petitjean, Pierre Offre, Gergely J. Szöllősi, Anja Spang, Tom A. Williams. https://elifesciences.org/articles/66695.pdf
 
 ## Project log
 * 220330 Made symbolic links to data repository. Tested and ran FastQC preprocessing with latest FastQC module not in development, from the command line.
@@ -72,4 +80,5 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 * 220403 Uploaded SRA accession metadata on .csv format, the first analysis code and the analysis results.
 * 220405 Trimming is done, code and data uploaded.
 * 220410 Assembly is done, code and data uploaded.
-* 220413 Fixed metadata, metaquast assembly evaloation finished.
+* 220413 Fixed metadata, metaquast assembly evaluation finished.
+* 220415 Metaquast and Bandage information reviwed. Updated wiki.
