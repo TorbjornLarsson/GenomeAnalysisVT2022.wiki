@@ -16,7 +16,7 @@ Files of this format can be run through software such as FastQC [2] which provid
 fastqc [paired read file].fastq.gz -o [result folder]/
 ```
 
-The analysis [3] results in a html file as well as a zip file which includes a data report text file. The reads were similar in between samples and paired ends, examples are shown.
+The analysis results in a html file as well as a zip file which includes a data report text file. The reads were similar in between samples and paired ends, examples are shown.
 
 ### Raw RNA reads
 
@@ -26,7 +26,7 @@ _RR4342137.1_fastqc per base quality_
 None of the raw reads were flagged for poor quality. Since they are contaminated by primer and adapter sequences which will be trimmed in the next pre processing step we can't say much more.
 
 The _1 reads were dominantly overrepresented by the 49 bp [base pair] AGATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATG TruSeq Adapter sequence.
-This is then the 3' sequence end [4].
+This is then the 3' sequence end [3].
 
 The _2 reads were dominantly overrepresented by the 50 bp AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCC Illumina Single End PCR Primer 1 sequence.
 
@@ -43,13 +43,13 @@ _RR4342129_1.paired.trimmed_fastqc per_sequence_gc_content_
 The per sequence GC content is spread over the convolution of the population GC distribution and the sequencing method sensitivity distribution, which is likely the dominant reason why we see several peaks in a broad region. This could be taken as further evidence of a generally good read quality.
 
 ## Trimming
-Trimming is not trivial with balances between quality and downstream analysis time [5]. 
+Trimming is not trivial with balances between quality and downstream analysis time [4]. 
 
-Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [6] uses a window based algorithm aimed at cutting at the 3' read end [7]. The standard trim method which has both adapter trimming and quality trimming should suffice in most cases, so there is no obvious problem here.
+Before we proceed we should first assess if the project quality would be affected by further trimming the DNA reads. Running the suggested trimming software Trimmomatic [5] uses a window based algorithm aimed at cutting at the 3' read end [6]. The standard trim method which has both adapter trimming and quality trimming should suffice in most cases, so there is no obvious problem here.
 
-We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [8]. But it is generally recommended [9] and it will will be educational to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
+We should also ask if trimming the RNA reads is necessary. Mapping software can for some purposes do without [7]. But it is generally recommended [8] and it will will be educational to trim the RNA reads and compare the results before, after and against the trimmed DNA reads.
 
-Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [10], which is also the overrepresented sequence in the raw reads. To save time the adapter was fetched from the Trimmomatic git [11].
+Since the sequencing was done in a Illumina HiSeq 2000 chemistry the correct adapter to trim paired-end reads against would be the TruSeq3-PE [9], which is also the overrepresented sequence in the raw reads. To save time the adapter was fetched from the Trimmomatic git [10].
 
 The code below shows the Trimmomatic call in the bash script. By comparing the quality reports it became obvious that the resulting _1/2P output files correspond to the DNA paired.trimmed DNA reads.
  
@@ -109,19 +109,7 @@ Run time 02:17:02
 Run time 03:08:09
 166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
-Defaults:
-    --bubble-level           <int>          intensity of bubble merging (0-2), 0 to disable [2]
-    --merge-level            <l,s>          merge complex bubbles of length <= l*kmer_size and similarity >= s [20,0.95]
-    --prune-level            <int>          strength of low depth pruning (0-3) [2]
-    --prune-depth            <int>          remove unitigs with avg kmer depth less than this value [2]
-    --disconnect-ratio       <float>        disconnect unitigs if its depth is less than this ratio times
-                                            the total depth of itself and its siblings [0.1]
-    --low-local-ratio        <float>        remove unitigs if its depth is less than this ratio times
-                                            the average depth of the neighborhoods [0.2]
-    --max-tip-len            <int>          remove tips less than this value [2*k]
-    --cleaning-rounds        <int>          number of rounds for graph cleanning [5]
-
-These results are both comparable to the Megahit example of an assembly [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ] and between samples. We can therefore proceed with this assembly for evaluation.
+These results are both comparable to the Megahit example of an assembly [13] and between samples. We can therefore proceed with this assembly for evaluation.
 
 Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
@@ -162,18 +150,14 @@ map back to the reference genomes.
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
-* FastQC/0.11.8
-4. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
-5. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
-6. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
-7. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
-8. https://dnatech.genomecenter.ucdavis.edu/faqs/when-should-i-trim-my-illumina-reads-and-how-should-i-do-it/
-9. https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004393&type=printable
-10. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
-11. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
-12. https://academic.oup.com/bib/article/20/4/1140/4075034
-13. https://journals.asm.org/doi/10.1128/mBio.01017-17
-
-* Metadata: Sample collection & Processing information 
-* trimmomatic/0.39
-* MEGAHIT v1.2.9
+3. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
+4. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085024
+5. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+6. https://support.illumina.com/bulletins/2016/04/adapter-trimming-why-are-adapter-sequences-trimmed-from-only-the--ends-of-reads.html
+7. https://dnatech.genomecenter.ucdavis.edu/faqs/when-should-i-trim-my-illumina-reads-and-how-should-i-do-it/
+8. https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004393&type=printable
+9. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
+10. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
+11. https://academic.oup.com/bib/article/20/4/1140/4075034
+12. https://journals.asm.org/doi/10.1128/mBio.01017-17
+13. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]
