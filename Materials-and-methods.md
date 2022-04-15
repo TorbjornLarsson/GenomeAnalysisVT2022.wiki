@@ -135,7 +135,23 @@ metaquast.py -t 2 -L --circos -o /home/tola2495/GenomeAnalysisVT2022/analyses/02
 /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm/final.contigs.fa
 ```
 
-![results](https://user-images.githubusercontent.com/25792353/163597850-48dd1f02-bdc2-4e42-8d70-31789408874a.PNG)
+The main output is the table summary heatmap. Of interesting figures we can look at the read recruitment curve, the sample GC content comparison and an example of an Icarus reference alignment plot.
+
+Results table:
+
+![220413_metaquast_results_table](https://user-images.githubusercontent.com/25792353/163599681-1e19a3ae-7c00-4505-89b0-8363e4d7d137.PNG)
+
+Contig cumulative length:
+
+![220413_metaquast_cumulative length](https://user-images.githubusercontent.com/25792353/163599724-4c59a8d6-ba08-4952-9bfa-3750e7f1bfd3.PNG)
+
+GC content:
+
+![220413_metaquast_GC_content](https://user-images.githubusercontent.com/25792353/163599958-df31c0ba-cde7-4783-92c0-a73524c37381.PNG)
+
+Icarus alignment plot of Alcanivorax pacificus W11 5, RR4342129 top, RR4342133 bottom:
+
+![220413_metaquast_Alcanivorax_pacificus_W11_5](https://user-images.githubusercontent.com/25792353/163601330-4d2093c5-e46f-49c2-9423-9705f9a6f750.PNG)
 
 
 
