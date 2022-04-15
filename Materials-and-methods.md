@@ -78,14 +78,16 @@ In general the trimming has tightened the quality and length distributions as we
 
 The main difference to the trimmed DNA samples is that resulting reads have overrepresented and duplicated sequences. This should be remaining rRNA contamination that wasn't removed by Ribo-Zero kit treatment. There is also residual adapter sequences indicating that despite the hard trimming there are remaining quality issues compared to the DNA reads. Those residuals are mostly prominent in the unpaired read samples, likely deriving from chimeric reads, and should not be a problem. 
 
-The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than alloted time allows to explore the quality effects.
+The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than allotted time allows to explore the quality effects.
 
 ## DNA assembly
-After trimming and quality control we can proceed to DNA paired-end read assembly. 
+After trimming and quality control we can proceed to DNA paired-end read assembly. An assembly breaks down into scaffolds of oriented, ordered and distance assigned contigs, signifying a single sequence. Ideally they consist of unitigs, in turn consisting of overlapping reads consistent with remaining data.
 
 Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, now between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
 
-Megahit is an assembler that iterates over several k-mer lengths and is considered the most efficient de novo assembler [12]. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [13] uses a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
+Megahit is an assembler that iterates over several k-mer lengths and is considered the most efficient de novo assembler [11]. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [12] uses a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
+
+A feature of metagenome assemblers such as metaSPAdes is that they contain a error correction step. This can be achieved by estimating a k-mer coverage spectrum and k-mer modifications to lower the mismatches of the assembly [13]. It is possible to use metaSPAdes to perform this before running Megahit but it is time consuming [14].
 
 The code below shows the Megahit call in the bash script. Two threads were used, the --kmin-1pass option reduces memory usage and analysis time and the k-mer list is as described above.
 
@@ -101,37 +103,24 @@ megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \`
 -o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm # 2 paired-end libraries
 ```
 ### Assembly result
-220410_RR4342129_dna_assembly.megahit_asm
+Since the assembly is iterative it generates a progressive set of k-mer files with contig fasta and bubble information, as well as a top level final contigs fasta file. The log reports some basic statistics:
+  
+> 220410_RR4342129_dna_assembly.megahit_asm
 Run time 02:17:02
 161952 contigs, total 123859441 bp, min 200 bp, max 131335 bp, avg 764 bp, N50 824 bp
 
-220410_RR4342133_dna_assembly.megahit_asm
+> 220410_RR4342133_dna_assembly.megahit_asm
 Run time 03:08:09
 166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
-These results are both comparable to the Megahit example of an assembly [13] and between samples. We can therefore proceed with this assembly for evaluation.
+There are no ambiguous "N" letters in the assembly.
+
+These results are both comparable to the Megahit example of an assembly [15] and between samples. We can therefore proceed with this assembly for evaluation. 
 
 Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
 - Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
 - Visualize a contig graph using Bandage [ https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph ].
 - Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]. This will do read recruitment to see how well the reads that went into the assembly recruit back to it The indexed contigs sequences are backmapped on its own reads to create sam and bam file using BBMAP. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. Depth file is generated from sorted bam file, which is then used for binning. 
-
-
-
-To think about:
-- What information can you get from the plots and reports given by the assembler (if
-you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
-- What is the difference between a ‘contig’ and a ‘unitig’?
-- What is the difference between a ‘contig’ and a ‘scaffold’?
-- What are the k-mers? What k-mer(s) should you use? What are the problems and
-benefits of choosing a small kmer? And a big k-mer?
-- Some assemblers can include a read-correction step before doing the assembly.
-What is this step doing?
-- How different do different assemblers perform for the same data?
-- Can you see any other letter apart from AGTC in your assembly? If so, what are
-those?
 
 ## Assembly evaluation
 
@@ -160,4 +149,7 @@ map back to the reference genomes.
 10. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
 11. https://academic.oup.com/bib/article/20/4/1140/4075034
 12. https://journals.asm.org/doi/10.1128/mBio.01017-17
-13. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]
+13. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5563063/
+14. https://astrobiomike.github.io/genomics/de_novo_assembly#exploring-our-assembly-with-anvio
+15. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly
+
