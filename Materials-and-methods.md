@@ -113,7 +113,7 @@ Run time 02:17:02
 Run time 03:08:09
 166148 contigs, total 150487838 bp, min 200 bp, max 266140 bp, avg 905 bp, N50 1156 bp
 
-There are no ambiguous "N" letters in the assembly.
+There are no ambiguous "N" letters in the two assemblies.
 
 These results are both comparable to the Megahit example of an assembly [16] and between samples. We can therefore proceed with this assembly for evaluation. 
 
@@ -142,37 +142,58 @@ The main output is the table summary heatmap. Of interesting figures we can look
 
 _Results table_
 
+
 ![220413_metaquast_cumulative length](https://user-images.githubusercontent.com/25792353/163599724-4c59a8d6-ba08-4952-9bfa-3750e7f1bfd3.PNG)
 
 _Contig cumulative length_
+
 
 ![220413_metaquast_GC_content](https://user-images.githubusercontent.com/25792353/163599958-df31c0ba-cde7-4783-92c0-a73524c37381.PNG)
 
 _GC content_
 
+
 ![220413_metaquast_Alcanivorax_pacificus_W11_5](https://user-images.githubusercontent.com/25792353/163601330-4d2093c5-e46f-49c2-9423-9705f9a6f750.PNG)
 
 _Icarus alignment plot of Alcanivorax pacificus W11 5, RR4342129 top, RR4342133 bottom_
 
-To evaluate the assembly we would like to have a simple measure of its contiguity as well as its likelihood. 
+To evaluate the assembly we would like to have a simple measure of its contiguity as well as its likelihood before we proceed to binning [12]. 
 
-Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and unskewed size distribution measures can be misleading estimtates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size.
+Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and non-skewed size distribution measures can be misleading estimates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size. The 1000-2000 range of both assemblies are neither good nor bad.
 
-A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of informatione that is explained.
+A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassemblies reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
 
-A one-tenth subset PacBio-only assembly (median
-coverage 19.5-fold) is still able to reconstruct 62/83 Mb of the
-data set with high continuity and low error (0.24 errors/100 kb;
-7.54 mismatches/100 kb; 129.77 indels/100 kb).
+### Bandage
+Since there is no reason to go into detail on contigs I purposefully used the final assembly contigs files from Megahit to comvert to fastg graphic files and call the Bandage GUI on my local machine in my code, shown below.
+
+```
+megahit_toolkit contig2fastg 105 final.contigs.fa > final.contigs.fastg
+Bandage load final.contigs.fastg
+Style: Double
+Node segment length: 20 bp
+```
+
+The contig traversal graphs are fairly well resolved, apart from the largest contig in the information poor assembly. Its node at Node at 97214 (in one segment) has a 860 bp length and mean mean depth of 9.72, and may possibly indicate a transposon insert. It can be interesting to keep it in mind at the annotation based on its genetic content.
+
+![220410_RR4342129_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608150-805e6f32-6275-4b6c-8f61-bee4192f228b.PNG)
+
+_RR4342129 assembly final contig traversal graph_
+
+
+![220410_RR4342133_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608326-4fa1e226-bb3b-434d-b542-20e0531c16ea.PNG)
+
+_RRR4342133 assembly final contig traversal graph_
+
+
 
 To think about:
-- What do measures like N50, N90, etc. mean? How can they help you evaluate the
-quality of your assembly? Which measure is the best to summarize the quality of
-the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
 - Why do you think your assembly is better/worse than the public one?
-- When running metaQuast for a metagenome, it may happen that very few contigs
+- When ru
+![220410_RR4342129_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608105-5809c57d-e5fc-4ff0-ae5d-2a862d3c964b.PNG)
+nning metaQuast for a metagenome, it may happen that very few contigs
 map back to the reference genomes.
 - Is this expected?
 - Does that mean your assembly is bad? Why?
