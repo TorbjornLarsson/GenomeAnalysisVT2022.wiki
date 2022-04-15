@@ -80,5 +80,5 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 * 220403 Uploaded SRA accession metadata on .csv format, the first analysis code and the analysis results.
 * 220405 Trimming is done, code and data uploaded.
 * 220410 Assembly is done, code and data uploaded.
-* 220413 Fixed metadata, metaquast assembly evaluation finished.
-* 220415 Metaquast and Bandage information reviwed. Updated wiki.
+* 220413 MetaQUAST assembly evaluation finished.
+* 220415 MetaQUAST and Bandage information reviewed. Updated wiki.
