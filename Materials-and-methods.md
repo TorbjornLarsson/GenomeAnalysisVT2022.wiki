@@ -163,8 +163,12 @@ Most assemblies will have many small contigs because of sequencing errors or oth
 
 A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassemblies reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
 
+As comparison the paper reports having 303 contigs were over 50 kbp while the smaller assembled set of samples here have 56 contigs over 50 kbp, and while they have a largest contig around 495 kbp these assemblies have 266 kbp. At this stage we were running the same raw data through much the same software analysis, so the small difference here can be assigned to their better filtering.
+
+The main sample difference this far is that the oxix sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxix sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
+
 ### Bandage
-Since there is no reason to go into detail on contigs I purposefully used the final assembly contigs files from Megahit to comvert to fastg graphic files and call the Bandage GUI on my local machine in my code, shown below.
+There is no reason to go into detail on contigs when we use binning methods later. To avoid unnecesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I comverted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
 
 ```
 megahit_toolkit contig2fastg 105 final.contigs.fa > final.contigs.fastg
@@ -173,7 +177,7 @@ Style: Double
 Node segment length: 20 bp
 ```
 
-The contig traversal graphs are fairly well resolved, apart from the largest contig in the information poor assembly. Its node at Node at 97214 (in one segment) has a 860 bp length and mean mean depth of 9.72, and may possibly indicate a transposon insert. It can be interesting to keep it in mind at the annotation based on its genetic content.
+The contig traversal graphs are fairly well resolved, apart from the largest contig in the information poor assembly. Its node at 97214 (in one segment) has a 860 bp length and mean mean depth of 9.72, and may possibly indicate a transposon insert. It can be interesting to keep it in mind at the annotation based on its genetic content.
 
 ![220410_RR4342129_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608150-805e6f32-6275-4b6c-8f61-bee4192f228b.PNG)
 
@@ -183,20 +187,6 @@ _RR4342129 assembly final contig traversal graph_
 ![220410_RR4342133_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608326-4fa1e226-bb3b-434d-b542-20e0531c16ea.PNG)
 
 _RRR4342133 assembly final contig traversal graph_
-
-
-
-To think about:
-
-- How does your assembly compare with the reference assembly? What can have
-caused the differences?
-- Why do you think your assembly is better/worse than the public one?
-- When ru
-![220410_RR4342129_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608105-5809c57d-e5fc-4ff0-ae5d-2a862d3c964b.PNG)
-nning metaQuast for a metagenome, it may happen that very few contigs
-map back to the reference genomes.
-- Is this expected?
-- Does that mean your assembly is bad? Why?
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -217,5 +207,6 @@ map back to the reference genomes.
 16. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly
 17. https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph
 18. http://quast.sourceforge.net/docs/manual.html
+19. https://academic.oup.com/bioinformatics/article/32/7/1088/1743987
 
 
