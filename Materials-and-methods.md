@@ -137,23 +137,32 @@ metaquast.py -t 2 -L --circos -o /home/tola2495/GenomeAnalysisVT2022/analyses/02
 
 The main output is the table summary heatmap. Of interesting figures we can look at the read recruitment curve, the sample GC content comparison and an example of an Icarus reference alignment plot.
 
-Results table:
-
 ![220413_metaquast_results_table](https://user-images.githubusercontent.com/25792353/163599681-1e19a3ae-7c00-4505-89b0-8363e4d7d137.PNG)
 
-Contig cumulative length:
+_Results table_
 
 ![220413_metaquast_cumulative length](https://user-images.githubusercontent.com/25792353/163599724-4c59a8d6-ba08-4952-9bfa-3750e7f1bfd3.PNG)
 
-GC content:
+_Contig cumulative length_
 
 ![220413_metaquast_GC_content](https://user-images.githubusercontent.com/25792353/163599958-df31c0ba-cde7-4783-92c0-a73524c37381.PNG)
 
-Icarus alignment plot of Alcanivorax pacificus W11 5, RR4342129 top, RR4342133 bottom:
+_GC content_
 
 ![220413_metaquast_Alcanivorax_pacificus_W11_5](https://user-images.githubusercontent.com/25792353/163601330-4d2093c5-e46f-49c2-9423-9705f9a6f750.PNG)
 
+_Icarus alignment plot of Alcanivorax pacificus W11 5, RR4342129 top, RR4342133 bottom_
 
+To evaluate the assembly we would like to have a simple measure of its contiguity as well as its likelihood. 
+
+Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and unskewed size distribution measures can be misleading estimtates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size.
+
+A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of informatione that is explained.
+
+A one-tenth subset PacBio-only assembly (median
+coverage 19.5-fold) is still able to reconstruct 62/83 Mb of the
+data set with high continuity and low error (0.24 errors/100 kb;
+7.54 mismatches/100 kb; 129.77 indels/100 kb).
 
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
