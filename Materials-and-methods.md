@@ -85,9 +85,9 @@ After trimming and quality control we can proceed to DNA paired-end read assembl
 
 Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, now between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
 
-Megahit is an assembler that iterates over several k-mer lengths and is considered the most efficient de novo assembler [11]. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [12] uses a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
+Megahit [11] is an assembler that iterates over several k-mer lengths and is considered the most efficient de novo assembler [12]. It also reconsiders discarded k-mers for low coverages so could possibly better resolve low abundances. The k-mer list should cover overlaps of the hard trimmed read cutoff length [50 bp] as well as the sequenced length [100 bp]. As a sanity check the paper [13] uses a similar assembler IDBA-UD with a k-mer list 65, 75, ..., 105.
 
-A feature of metagenome assemblers such as metaSPAdes is that they contain a error correction step. This can be achieved by estimating a k-mer coverage spectrum and k-mer modifications to lower the mismatches of the assembly [13]. It is possible to use metaSPAdes to perform this before running Megahit but it is time consuming [14].
+A feature of metagenome assemblers such as metaSPAdes is that they contain a error correction step. This can be achieved by estimating a k-mer coverage spectrum and k-mer modifications to lower the mismatches of the assembly [14]. It is possible to use metaSPAdes to perform this before running Megahit but it is time consuming [15].
 
 The code below shows the Megahit call in the bash script. Two threads were used, the --kmin-1pass option reduces memory usage and analysis time and the k-mer list is as described above.
 
@@ -103,7 +103,7 @@ megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \`
 -o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm # 2 paired-end libraries
 ```
 ### Assembly result
-Since the assembly is iterative it generates a progressive set of k-mer files with contig fasta and bubble information, as well as a top level final contigs fasta file. The log reports some basic statistics:
+Since the assembly is iterative it generates a progressive set of k-mer files with contig fasta and bubble information, as well as a top level final contigs fasta file where some short contigs have been filtered out. All of these can be converted by the package megahit_toolkit to fastg files for visualization. The log reports some basic statistics:
   
 > 220410_RR4342129_dna_assembly.megahit_asm
 Run time 02:17:02
@@ -115,15 +115,29 @@ Run time 03:08:09
 
 There are no ambiguous "N" letters in the assembly.
 
-These results are both comparable to the Megahit example of an assembly [15] and between samples. We can therefore proceed with this assembly for evaluation. 
+These results are both comparable to the Megahit example of an assembly [16] and between samples. We can therefore proceed with this assembly for evaluation. 
 
 ## Assembly evaluation
+Suggested protocol [12] and Megahit instructions suggest the following evaluation:
+* Run metaQUAST, which produce reports and Icarus plot files that show how the assembly aligns with reference genomes.
+* Visualize contig graphs using Bandage [17].
+* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning.
+
+### MetaQUAST
+
+The metagenome assembly evaluation tool MetaQUAST, part of the QUASR package [18], generates metrics and various vizualisation on read coverage and contig alignments based on databases such as the default SILVA 16S rRNA database.
+
+The code below shows the MetaQUAST call in the bash script. Two threads were used, the -L option take assembly names from their parent directory names, and the --circos draw Circos plot version of Icarus data.
+
+```
+metaquast.py -t 2 -L --circos -o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/02_metaquast \
+/home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342129_dna_assembly.megahit_asm/final.contigs.fa \
+/home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm/final.contigs.fa
+```
+
+![results](https://user-images.githubusercontent.com/25792353/163597850-48dd1f02-bdc2-4e42-8d70-31789408874a.PNG)
 
 
-Suggested evaluation [Assembly statistics, Remapping and Coverage Calculations]:
-- Run metaQUAST, which produce reports and Icarus plot files to view how well your assembly aligns with the reference genome.
-- Visualize a contig graph using Bandage [ https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph ].
-- Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [ https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly ]. This will do read recruitment to see how well the reads that went into the assembly recruit back to it The indexed contigs sequences are backmapped on its own reads to create sam and bam file using BBMAP. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. Depth file is generated from sorted bam file, which is then used for binning. 
 
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
@@ -148,9 +162,13 @@ map back to the reference genomes.
 8. https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004393&type=printable
 9. https://support.illumina.com/bulletins/2016/12/what-sequences-do-i-use-for-adapter-trimming.html
 10. https://github.com/usadellab/Trimmomatic/blob/main/adapters/TruSeq3-PE.fa
-11. https://academic.oup.com/bib/article/20/4/1140/4075034
-12. https://journals.asm.org/doi/10.1128/mBio.01017-17
-13. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5563063/
-14. https://astrobiomike.github.io/genomics/de_novo_assembly#exploring-our-assembly-with-anvio
-15. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly
+11. https://github.com/voutcn/megahit
+12. https://academic.oup.com/bib/article/20/4/1140/4075034
+13. https://journals.asm.org/doi/10.1128/mBio.01017-17
+14. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5563063/
+15. https://astrobiomike.github.io/genomics/de_novo_assembly
+16. https://github.com/voutcn/megahit/wiki/An-example-of-real-assembly
+17. https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph
+18. http://quast.sourceforge.net/docs/manual.html
+
 
