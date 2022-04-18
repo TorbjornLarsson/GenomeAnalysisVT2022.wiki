@@ -121,7 +121,7 @@ These results are both comparable to the Megahit example of an assembly [16] and
 Suggested protocol [12] and Megahit instructions suggest the following evaluation:
 * Run metaQUAST, which produce reports and Icarus plot files that show how the assembly aligns with reference genomes.
 * Visualize contig graphs using Bandage [17].
-* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check but due to the assembly sizes even at subsampling out small contigs it wasn't useful.
+* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check but due to the assembly sizes even at subsampling out small contigs it wasn't useful. At binning evaluation we will get coverage of sequences and profile the percentage mapped reads of bins.
 
 ### MetaQUAST
 
@@ -165,7 +165,7 @@ A simple likelihood measure is the number of correctly aligned reads, naively co
 
 As comparison the paper reports having 303 contigs were over 50 kbp while the smaller assembled set of samples here have 56 contigs over 50 kbp, and while they have a largest contig around 495 kbp these assemblies have 266 kbp. At this stage we were running the same raw data through much the same software analysis, so the remaining differences here can be assigned to their better filtering.
 
-The main sample difference this far is that the oxix sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxix sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
+The main sample difference this far is that the oxic sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxix sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
 
 ### Bandage
 There is no reason to go into detail on contigs when we use binning methods later. To avoid unnecesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I comverted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
