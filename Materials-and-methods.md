@@ -121,7 +121,7 @@ These results are both comparable to the Megahit example of an assembly [16] and
 Suggested protocol [12] and Megahit instructions suggest the following evaluation:
 * Run metaQUAST, which produce reports and Icarus plot files that show how the assembly aligns with reference genomes.
 * Visualize contig graphs using Bandage [17].
-* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning.
+* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check but due to the assembly sizes even at subsampling out small contigs it wasn't useful.
 
 ### MetaQUAST
 
@@ -187,6 +187,22 @@ _RR4342129 assembly final contig traversal graph_
 ![220410_RR4342133_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608326-4fa1e226-bb3b-434d-b542-20e0531c16ea.PNG)
 
 _RRR4342133 assembly final contig traversal graph_
+
+## Binning
+
+Binning
+After assembling reads coming from metagenomes we end up with a mix of contigs that
+come from the different organisms present in the sample. Binning is the process of
+classifying those contigs into different organisms to reconstruct their genomes.
+● Metabat is an automated metagenome binning software which integrates empirical
+probabilistic distances of genome abundance and tetranucleotide frequency.
+To think about:
+- Metabat uses information about the contig coverage and tetranucleotide frequency
+to classify contigs into bins. What are they? Why are they suitable features to use?
+- Check how many contigs you have in your metagenome assembly. And look at
+how many contigs are in your bins.
+- Do the numbers add up? Is this expected? What does it mean?
+
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
