@@ -191,9 +191,9 @@ _RRR4342133 assembly final contig traversal graph_
 # Binning
 
 Binning
-After assembling reads coming from metagenomes we end up with a mix of contigs that
-come from the different organisms present in the sample. Binning is the process of
-classifying those contigs into different organisms to reconstruct their genomes.
+After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Metabat is software for metagenome binning that has good performance [20].
+
+
 ● Metabat is an automated metagenome binning software which integrates empirical
 probabilistic distances of genome abundance and tetranucleotide frequency.
 To think about:
@@ -224,5 +224,7 @@ how many contigs are in your bins.
 17. https://github.com/voutcn/megahit/wiki/Visualizing-MEGAHIT's-contig-graph
 18. http://quast.sourceforge.net/docs/manual.html
 19. https://academic.oup.com/bioinformatics/article/32/7/1088/1743987
+20. https://bitbucket.org/berkeleylab/metabat/wiki/Home
+
 
 
