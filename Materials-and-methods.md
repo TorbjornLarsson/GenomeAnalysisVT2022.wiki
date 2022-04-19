@@ -102,7 +102,7 @@ megahit -t 2 --kmin-1pass --k-list 65,75,85,95,105 \`
 -2 /home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/dna/RR4342133_2.paired.trimmed.fastq.gz \`
 -o /home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342133_dna_assembly.megahit_asm # 2 paired-end libraries
 ```
-### Assembly result
+## Assembly result
 Since the assembly is iterative it generates a progressive set of k-mer files with contig fasta and bubble information, as well as a top level final contigs fasta file where some short contigs have been filtered out. All of these can be converted by the package megahit_toolkit to fastg files for visualization. The log reports some basic statistics:
   
 > 220410_RR4342129_dna_assembly.megahit_asm
