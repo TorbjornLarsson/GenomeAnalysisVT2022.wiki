@@ -80,7 +80,7 @@ The main difference to the trimmed DNA samples is that resulting reads have over
 
 The initially more heterogeneous and later more chemically treated RNA reads cannot be expected to have as good quality as the DNA reads. A remaining question is how much the hard trimming has biased the result for any abundance analyses that may follow. It would likely take a more comprehensive work than allotted time allows to explore the quality effects.
 
-## DNA assembly
+# DNA assembly
 After trimming and quality control we can proceed to DNA paired-end read assembly. An assembly breaks down into scaffolds of oriented, ordered and distance assigned contigs, signifying a single sequence. Ideally they consist of unitigs, in turn consisting of overlapping reads consistent with remaining data.
 
 Assembly is often analyzed as a graph problem of traversal. If reads are then decomposed into k-mers we again have a complex balance, now between long and short k-mers. Long k-mers simplifies graph nodes and tend to result in larger contigs. And short k-mers can overlap at small read coverage so tend to result in an assembly under such conditions.
@@ -188,7 +188,7 @@ _RR4342129 assembly final contig traversal graph_
 
 _RRR4342133 assembly final contig traversal graph_
 
-## Binning
+# Binning
 
 Binning
 After assembling reads coming from metagenomes we end up with a mix of contigs that
