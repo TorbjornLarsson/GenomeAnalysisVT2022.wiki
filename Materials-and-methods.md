@@ -121,7 +121,7 @@ These results are both comparable to the Megahit example of an assembly [16] and
 Suggested protocol [12] and Megahit instructions suggest the following evaluation:
 * Run metaQUAST, which produce reports and Icarus plot files that show how the assembly aligns with reference genomes.
 * Visualize contig graphs using Bandage [17].
-* Calculate the read coverage per contig and extract unassembled reads. It can be done using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. However due to the assembly sizes the project run into repeated memory issues and bam files had to be consequtively erased so comparisons became unwieldy. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check, and was studied instead. Read back contigs had fair to good coverage at a depth of tens of reads. At binning evaluation we will get another set of coverage files to compare with.
+* Calculate the read coverage per contig and extract unassembled reads. It can be done using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. However due to the assembly sizes the project run into repeated memory issues and bam files had to be consecutively erased so comparisons will be pushed to the annotation stage. But a depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check, and it was briefly studied instead. Read back contigs had fair to good coverage at a depth of tens of reads. At binning evaluation we will get another set of coverage files to compare with.
 
 ### MetaQUAST
 
@@ -161,14 +161,14 @@ To evaluate the assembly we would like to have a simple measure of its contiguit
 
 Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and non-skewed size distribution measures can be misleading estimates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size. The 1000-2000 range of both assemblies are neither good nor bad.
 
-A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassemblies reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
+A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassembly reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
 
 As comparison the paper reports having 303 contigs were over 50 kbp while the smaller assembled set of samples here have 56 contigs over 50 kbp, and while they have a largest contig around 495 kbp these assemblies have 266 kbp. At this stage we were running the same raw data through much the same software analysis, so the remaining differences here can be assigned to their better filtering.
 
 The main sample difference this far is that the oxic sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxix sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
 
 ### Bandage
-There is no reason to go into detail on contigs when we use binning methods later. To avoid unnecesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I comverted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
+There is no reason to go into detail on contigs when we use binning methods later. To avoid unneccesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I converted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
 
 ```
 megahit_toolkit contig2fastg 105 final.contigs.fa > final.contigs.fastg
@@ -191,13 +191,16 @@ _RRR4342133 assembly final contig traversal graph_
 
 # Binning
 
-Binning
 After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Metabat is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
 
+## Binning results
+The RR4342129 sample assembly has has 161952 contigs in final.contigs.fa and the RR4342133 sample assembly has 166148. 
 
-- Check how many contigs you have in your metagenome assembly. And look at
-how many contigs are in your bins.
-- Do the numbers add up? Is this expected? What does it mean?
+The coverage files generated by BBTools and by Metabat are fairly alike at 11684 contigs for sample RR4342129 and 16845 for sample RR4342133. The manuals indicate Metabat may do a better job of filtering out reads that can't be reliably placed or has errors so that clips, insertions, deletions and mismatches tend to be excluded.
+
+The bins generated by Metabat has 11683 contigs in 24 bins for sample RR4342129 and 16844 contigs in 33 bins for sample RR4342133. One contig from each sample has been filtered out from the bins, likely due to some quality issues. The resulting contig sum would match an average of several tens in coverage which we see in the coverage files. With the oxic sample assembly being better it could putatively have better average coverage so fewer binned contigs in proportion which is what we see.
+
+As a comparison the paper recovered 76 genomes in 6 samples against our 57 genomes in 2 samples.
 
 
 # References
