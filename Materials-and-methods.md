@@ -121,7 +121,7 @@ These results are both comparable to the Megahit example of an assembly [16] and
 Suggested protocol [12] and Megahit instructions suggest the following evaluation:
 * Run metaQUAST, which produce reports and Icarus plot files that show how the assembly aligns with reference genomes.
 * Visualize contig graphs using Bandage [17].
-* Calculate the read coverage per contig and extract unassembled reads using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check but due to the assembly sizes even at subsampling out small contigs it wasn't useful. At binning evaluation we will get coverage of sequences and profile the percentage mapped reads of bins.
+* Calculate the read coverage per contig and extract unassembled reads. It can be done using BBMap and samtools [16]. This will do read recruitment back to the assembly of indexed contigs sequences to create sam and bam files. The generated bam file can be used in IGV/IGB viewer for checking the alignment statistics. However due to the assembly sizes the project run into repeated memory issues and bam files had to be consequtively erased so comparisons became unwieldy. A depth file is generated from sorted bam file, which is then used for binning. This is a common sanity check, and was studied instead. Read back contigs had fair to good coverage at a depth of tens of reads. At binning evaluation we will get another set of coverage files to compare with.
 
 ### MetaQUAST
 
@@ -179,6 +179,7 @@ Node segment length: 20 bp
 
 The contig traversal graphs are fairly well resolved, apart from the largest contig in the information poor assembly. Its node at 97214 (in one segment) has a 860 bp length and mean mean depth of 9.72, and may possibly indicate a transposon insert. It can be interesting to keep it in mind at the annotation based on its genetic content.
 
+
 ![220410_RR4342129_dna_assembly final_contig_graph](https://user-images.githubusercontent.com/25792353/163608150-805e6f32-6275-4b6c-8f61-bee4192f228b.PNG)
 
 _RR4342129 assembly final contig traversal graph_
@@ -191,14 +192,9 @@ _RRR4342133 assembly final contig traversal graph_
 # Binning
 
 Binning
-After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Metabat is software for metagenome binning that has good performance [20].
+After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Metabat is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
 
 
-● Metabat is an automated metagenome binning software which integrates empirical
-probabilistic distances of genome abundance and tetranucleotide frequency.
-To think about:
-- Metabat uses information about the contig coverage and tetranucleotide frequency
-to classify contigs into bins. What are they? Why are they suitable features to use?
 - Check how many contigs you have in your metagenome assembly. And look at
 how many contigs are in your bins.
 - Do the numbers add up? Is this expected? What does it mean?
@@ -225,6 +221,7 @@ how many contigs are in your bins.
 18. http://quast.sourceforge.net/docs/manual.html
 19. https://academic.oup.com/bioinformatics/article/32/7/1088/1743987
 20. https://bitbucket.org/berkeleylab/metabat/wiki/Home
-
+21. https://bitbucket.org/berkeleylab/metabat/src/master/
+22. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4556158/
 
 
