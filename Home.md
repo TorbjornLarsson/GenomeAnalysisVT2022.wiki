@@ -82,3 +82,4 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 * 220410 Assembly is done, code and data uploaded.
 * 220413 MetaQUAST assembly evaluation finished.
 * 220415 MetaQUAST and Bandage information reviewed. Updated wiki.
+* 220424 Binning is done.
