@@ -214,6 +214,21 @@ contamination of your genomes?
 - How precise are the taxonomic ID’s you initially got?
 - Is it useful to have a rough ID of your assembled genome? Why?
 
+# Annotation
+
+To think about:
+- What types of features are detected by the software? Which ones are more reliable
+a priori?
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
+
+
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
