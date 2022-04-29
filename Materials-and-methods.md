@@ -161,14 +161,14 @@ To evaluate the assembly we would like to have a simple measure of its contiguit
 
 Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and non-skewed size distribution measures can be misleading estimates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size. The 1000-2000 range of both assemblies are neither good nor bad.
 
-A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassembly reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
+A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. Here we can see that the oxic sample RR4342129 is much likelier to reflect reality than the hypoxic sample RR4342133, likely because the latter was individ poor. The number of misassemblies reflects that since the oxic sample is not an order of magnitude of mismatches per aligned length from other assemblies [15].
 
 As comparison the paper reports having 303 contigs were over 50 kbp while the smaller assembled set of samples here have 56 contigs over 50 kbp, and while they have a largest contig around 495 kbp these assemblies have 266 kbp. At this stage we were running the same raw data through much the same software analysis, so the remaining differences here can be assigned to their better filtering.
 
-The main sample difference this far is that the oxic sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxix sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
+The main sample difference this far is that the oxic sample RR4342129 fares much better and the large covering of the top hit reference genomes reflects the above discussed larger likelihood. Consequently having genome fraction of the hypoxic sample RR4342133 of 1 % is an order of magnitude less than our other sample and typical metagenomic assemblies of datasets used to evaluate metagenomic assemblers [19]. It doesn't necessarily mean the assembly process was bad, but that our sample may be heterogeneous and with organism variants not everywhere sequence close to the references sequence set, 
 
 ### Bandage
-There is no reason to go into detail on contigs when we use binning methods later. To avoid unneccesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I converted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
+There is no reason to go into detail on contigs when we use binning methods later. To avoid uneccesary clutter without having to insert a downsampling I purposefully used the smaller final assembly contigs files from Megahit. Those I converted to fastg graphic files and called the Bandage GUI from UPPMAX on my local machine in my code, shown below.
 
 ```
 megahit_toolkit contig2fastg 105 final.contigs.fa > final.contigs.fastg
@@ -191,28 +191,26 @@ _RRR4342133 assembly final contig traversal graph_
 
 # Binning
 
-After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Metabat is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
+After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. MetaBAT is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
 
 ## Binning results
-The RR4342129 sample assembly has has 161952 contigs in final.contigs.fa and the RR4342133 sample assembly has 166148. 
+The RR4342129 sample assembly has 161952 contigs in final.contigs.fa and the RR4342133 sample assembly has 166148. 
 
-The coverage files generated by BBTools and by Metabat are fairly alike at 11684 contigs for sample RR4342129 and 16845 for sample RR4342133. The manuals indicate Metabat may do a better job of filtering out reads that can't be reliably placed or has errors so that clips, insertions, deletions and mismatches tend to be excluded.
+The coverage files generated by BBTools and by MetaBat are fairly alike at 11684 contigs for sample RR4342129 and 16845 for sample RR4342133. The manuals indicate MetaBAT may do a better job of filtering out reads that can't be reliably placed or has errors so that clips, insertions, deletions and mismatches tend to be excluded.
 
-The bins generated by Metabat has 11683 contigs in 24 bins for sample RR4342129 and 16844 contigs in 33 bins for sample RR4342133. One contig from each sample has been filtered out from the bins, likely due to some quality issues. The resulting contig sum would match an average of several tens in coverage which we see in the coverage files. With the oxic sample assembly being better it could putatively have better average coverage so fewer binned contigs in proportion which is what we see.
+The bins generated by MetaBAT has 11683 contigs in 24 bins for sample RR4342129 and 16844 contigs in 33 bins for sample RR4342133. One contig from each sample has been filtered out from the bins, likely due to some quality issues. The resulting contig sum would match an average of several tens in coverage which we see in the coverage files. With the oxic sample assembly being better it could putatively have better average coverage so fewer binned contigs in proportion which is what we see.
 
 As a comparison the paper recovered 76 genomes in 6 samples against our 57 genomes in 2 samples.
 
 ## Binning evaluation.
-Bins can be evaluated for completness and contamination by running ChecKM [23]. Before running CheckM files were renamed so that leading dots were replaced with underscore. Instead of calling the script with source of the shell €PATH the needed subshell $PATH were fully declared for each sample folder to make sure it works however used.
+Useful bins would be estimated against completeness and contamination, here by running ChecKM [23]. Before running CheckM files were renamed so that leading dots were replaced with underscore. Instead of calling the script with source of the shell €PATH the needed subshell $PATH were fully declared for each sample folder to make sure it works however used.
 
-To think about:
-- How does CheckM estimate completeness of your genomes? And the
-contamination values? Do you think this reflects the actual completeness and
-contamination of your genomes?
-- What is the difference between the estimates of “contamination” and
-“heterogeneity”?
-- How precise are the taxonomic ID’s you initially got?
-- Is it useful to have a rough ID of your assembled genome? Why?
+CheckM uses lineage-specific marker genes to do the estimates instead of universal ones, but group them into sets to provide a set of independent evidences [24]. The marker sets were identified by single-copy presence in ≥ 97% of descendent genomes, which means absence is an estimate of incompleteness and multi-copy presence of contamination. To try to eliminate cases of multiple-copy genes from closely related strains or species a measure of strain heterogeneity based on Average Amino Acid Identity (AAI) is used. The paper has evaluated their method to be robust in prokaryotes to > 70 % incompleteness and < 10% contamination, so values inside that range can be compared at that clustering level of the marker sets but not outside that range.
+
+The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 bins with no detectable and 6 bins with high or very high contamination. The RR4342133 sample assembly has 7 near complete and 12 partial bins. It has 6 bins with no detectable and 5 bins with high or very high contamination.
+What appears to be incomplete bins from the marker set can be caused by binning eukaryotes or plasmids. In a more extensive project CheckM can be used as in the paper to try clean bins with high or very high contamination by a combination of methods targeting contig outliers for various measures.
+
+The software use its lineage-specific marker genes to give a ID of the bins, which for near complete bind can be useful for early evaluation but due to the grouping by lineage is coarse and not to be confused with tree methods to establish ID by phylogeny.
 
 # Phylogenetics
 
@@ -262,5 +260,5 @@ softwares?
 21. https://bitbucket.org/berkeleylab/metabat/src/master/
 22. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4556158/
 23. https://github.com/Ecogenomics/CheckM/wiki
-
+24. https://genome.cshlp.org/content/25/7/1043.full.pdf
 
