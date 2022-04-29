@@ -209,7 +209,7 @@ CheckM uses lineage-specific marker genes to do the estimates instead of univers
 
 The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 bins with no detectable and 6 bins with high or very high contamination. The RR4342133 sample assembly has 7 near complete and 12 partial bins. It has 6 bins with no detectable and 5 bins with high or very high contamination.  What appears to be incomplete bins from the marker set can be caused by binning eukaryotes or plasmids. In a more extensive project CheckM can be used as in the paper to try clean bins with high or very high contamination by a combination of methods targeting contig outliers for various measures. 
 
-From our binned 57 genomes we hence have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
+From our binned 57 genomes we have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
 
 # Phylogenetics
 
