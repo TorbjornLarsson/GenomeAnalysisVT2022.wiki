@@ -190,7 +190,6 @@ _RR4342129 assembly final contig traversal graph_
 _RRR4342133 assembly final contig traversal graph_
 
 # Binning
-
 After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. MetaBAT is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
 
 ## Binning results
@@ -212,6 +211,16 @@ The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 
 From our binned 57 genomes we have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
 
 # Phylogenetics
+The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees rooted in the Archaea outgroup.
+
+![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)
+
+_RR4342129 checkm tree_
+
+
+![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)
+
+_RR4342133_checkm tree_
 
 To think about:
 - How precise are the taxonomic ID’s you got?
