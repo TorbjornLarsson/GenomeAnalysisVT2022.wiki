@@ -219,7 +219,7 @@ The coarse phylogenetic trees that were produced by CheckM supplementary command
 
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more branching complexity.
 
-### PhyloPlan
+### PhyloPhlAn
 
 To think about:
 - How precise are the taxonomic ID’s you got?
