@@ -225,6 +225,17 @@ _RR4342133_checkm tree_
 
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
 
+<table border="0">
+ <tr>
+    <td><b style="font-size:30px">Title</b></td>
+    <td><b style="font-size:30px">Title 2</b></td>
+ </tr>
+ <tr>
+    <td>Lorem ipsum ...</td>
+    <td>Lorem ipsum ...</td>
+ </tr>
+</table>
+
 To think about:
 - How precise are the taxonomic ID’s you got?
 - How could you improve them?
