@@ -225,6 +225,7 @@ _RR4342133_checkm tree_
 
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
 
+<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
 <table border="0">
  <tr>
     <td><b style="font-size:30px">RR4342129 checkm tree</b></td>
