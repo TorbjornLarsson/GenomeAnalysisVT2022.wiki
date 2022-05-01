@@ -213,21 +213,13 @@ From our binned 57 genomes we have a reduced set of 8 more or less complete and 
 # Phylogenetics
 The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees rooted in the Archaea outgroup.
 
-
-![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)
-
-_RR4342129 checkm tree_
-
-
-![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)
-
-_RR4342133_checkm tree_
-
-Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
-
 | RR4342129 checkm tree  | RR4342133_checkm tree |
 | ------------- | ------------- |
 | ![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)  | ![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)  |
+
+Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
+
+### PhyloPlan
 
 To think about:
 - How precise are the taxonomic ID’s you got?
