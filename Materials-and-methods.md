@@ -225,18 +225,9 @@ _RR4342133_checkm tree_
 
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
 
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-<table border="0">
- <tr>
-    <td><b style="font-size:30px">RR4342129 checkm tree</b></td>
-    <td><b style="font-size:30px">RR4342133_checkm tree</b></td>
- </tr>
- <tr>
-    <td>![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)
-</td>
-    <td>![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)</td>
- </tr>
-</table>
+| RR4342129 checkm tree  | RR4342133_checkm tree |
+| ------------- | ------------- |
+| ![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)  | ![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)  |
 
 To think about:
 - How precise are the taxonomic ID’s you got?
