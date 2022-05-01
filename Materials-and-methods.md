@@ -217,7 +217,7 @@ The coarse phylogenetic trees that were produced by CheckM supplementary command
 | ------------- | ------------- |
 | ![220501 RR4342129_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155907-bd973fab-8d82-4fe9-b589-441f339abc1d.png)  | ![220501 RR4342133_checkm tree crop](https://user-images.githubusercontent.com/25792353/166155980-c0de2512-1bfb-4392-8ee6-bdd15ad7f613.png)  |
 
-Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more complexity.
+Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more branching complexity.
 
 ### PhyloPlan
 
