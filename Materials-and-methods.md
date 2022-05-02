@@ -211,7 +211,7 @@ The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 
 From our binned 57 genomes we have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
 
 # Annotation
-Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of the more limited CheckM predictions.
+Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of - or as a complemet to - the more limited CheckM predictions.
 
 To think about:
 - What types of features are detected by the software? Which ones are more reliable
