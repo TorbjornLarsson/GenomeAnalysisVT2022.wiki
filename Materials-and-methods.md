@@ -210,6 +210,22 @@ The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 
 
 From our binned 57 genomes we have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
 
+# Annotation
+Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of the more limited CheckM predictions.
+
+To think about:
+- What types of features are detected by the software? Which ones are more reliable
+a priori?
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
+
+
 # Phylogenetics
 The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees rooted in the Archaea outgroup.
 
@@ -226,20 +242,6 @@ To think about:
 - How could you improve them?
 - What are the implications of erroneous IDs to the analyses?
 
-
-# Annotation
-
-To think about:
-- What types of features are detected by the software? Which ones are more reliable
-a priori?
-- How many features of each kind are detected in your contigs? Do you detect the
-same number of features as the authors? How do they differ?
-- Why is it more difficult to do the functional annotation in eukaryotic genomes?
-- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
-would you tackle that problem?
-- How can you evaluate the quality of the obtained functional annotation?
-- How comparable are the results obtained from two different structural annotation
-softwares?
 
 
 
