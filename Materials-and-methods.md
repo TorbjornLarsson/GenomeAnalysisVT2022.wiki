@@ -227,7 +227,7 @@ softwares?
 
 
 # Phylogenetics
-The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees rooted in the Archaea outgroup.
+The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees which can be rooted in the Archaea outgroup.
 
 | RR4342129 checkm tree  | RR4342133_checkm tree |
 | ------------- | ------------- |
