@@ -49,7 +49,7 @@ These can be done separately as time allows, and run in parallel depending on re
 
 ## Project Organization
 
-![GenomeAnalysisVT2022](https://user-images.githubusercontent.com/25792353/161431741-0be31557-9d60-4e29-9be9-9b12bd0329da.PNG)
+![220502_corrected_simplified_folder_structure](https://user-images.githubusercontent.com/25792353/166432546-fa840738-9538-4cf5-b3c8-30c6bdbd89b1.PNG)
 
 ## Potential Benefits
 
