@@ -227,7 +227,9 @@ softwares?
 
 
 # Phylogenetics
-The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees which can be rooted in the Archaea outgroup.
+The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. A FigTree image can be downloaded from its GitHub repository and starting the program will initiate a necessary JME download if not already installed.
+
+Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees which can be rooted in the Archaea outgroup.
 
 | RR4342129 checkm tree  | RR4342133_checkm tree |
 | ------------- | ------------- |
@@ -236,6 +238,32 @@ The coarse phylogenetic trees that were produced by CheckM supplementary command
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more branching complexity.
 
 ### PhyloPhlAn
+Resorting to an old PhyloPhlAn version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
+
+Doing both samples annotated in both settings had been ideal but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. The initial partition is between the Archaea and the Bacteria annotations with the idea that if the binning was good enough we would  have large scale clustered leaves inserted into the PhyloPhlAn tree. This was not the result however.
+
+The Archaea setting annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with major annotation or at least plausible guesses.
+
+| Sample | Annotation |
+| ------------- | ------------- |
+| RR4342133 | d__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__?.f__?.g__?.s__?.t__? |
+| RR4342133 | d__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__?.f__?.g__?.s__?.t__? |
+| RR4342129 | d__Bacteria.p__Proteobacteria.c__Betaproteobacteria.o__Burkholderiales.f__Burkholderiaceae.g__Burkholderia.s__pseudomallei.t__? |
+| RR4342129 | d__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__?.f__?.g__?.s__?.t__? |
+| RR4342129/133 | d__Archaea.p__Crenarchaeota.c__Thaumarchaeota.o__Nitrosopumilales.f__Nitrosopumilaceae.g__?.s__?.t__? |
+| RR4342129/133 | d__Bacteria.p__Planctomycetes.c__Planctomycetacia.o__Pirellulales.f__Pirellulaceae.g__?.s__?.t__? |
+| RR4342129 | d__Bacteria.p__Cyanobacteria.c__Synechococcophycidae.o__Synechococcales.f__Synechococcaceae.g__?.s__?.t__? |
+| RR4342133 | d__Bacteria.p__Actinobacteria.c__Actinobacteria.o__?.f__?.g__?.s__?.t__? |
+| RR4342129/133 | d__Bacteria.p__Actinobacteria.c__Actinobacteria.o__Actinomycetales.f__?.g__?.s__?.t__? |
+| RR4342129/133 | d__Bacteria.p__Actinobacteria.c__Actinobacteria.o__?.f__?.g__?.s__?.t__? |
+| RR4342129/133 | d__Archaea.p__Crenarchaeota.c__Thaumarchaeota.o__Nitrosopumilales.f__Nitrosopumilaceae.g__?.s__?.t__? |
+| RR4342129/133 | d__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__?.f__?.g__?.s__?.t__? |
+
+We can confidently assume Thaumarchaeota (Nitrosopumilales) exists in both samples, as well as Gammaproteobacteria and Planctomycetes despite that they found in the Archaea annotation setting. One bin was present in two clusters and a potential cause is implied by the Bandage analysis which revealed large contig chimeras where relatively short overlapping sequences with high coverage remain unresolved.
+
+As a sanity check, the paper S1 tree contains these labels as well, including a single Bacteria Planctomycetes Planctomycetia Planctomycetales Planctomycetaceae Pirellula staleyi DSM 6068 with high support values.
+
+
 
 To think about:
 - How precise are the taxonomic ID’s you got?
