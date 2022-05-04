@@ -259,7 +259,7 @@ The Archaea setting annotated bins contains 13 clusters of bins across the tree,
 | RR4342129/133 | d__Archaea.p__Crenarchaeota.c__Thaumarchaeota.o__Nitrosopumilales.f__Nitrosopumilaceae.g__?.s__?.t__? |
 | RR4342129/133 | d__Bacteria.p__Proteobacteria.c__Gammaproteobacteria.o__?.f__?.g__?.s__?.t__? |
 
-We can confidently assume Thaumarchaeota (Nitrosopumilales) exists in both samples, as well as Gammaproteobacteria and Planctomycetes despite that they found in the Archaea annotation setting. One bin was present in two clusters and a potential cause is implied by the Bandage analysis which revealed large contig chimeras where relatively short overlapping sequences with high coverage remain unresolved.
+We can confidently assume Thaumarchaeota (Nitrosopumilales) exists in both samples, as well as Gammaproteobacteria and Planctomycetes despite that they are found in the Archaea annotation setting. One bin was present in two clusters and a potential cause is implied by the Bandage analysis which revealed large contig chimeras where relatively short overlapping sequences with high coverage remain unresolved.
 
 As a sanity check, the paper S1 tree contains these labels as well, including a single Bacteria Planctomycetes Planctomycetia Planctomycetales Planctomycetaceae Pirellula staleyi DSM 6068 with high support values.
 
