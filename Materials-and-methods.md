@@ -242,7 +242,7 @@ Resorting to an old PhyloPhlAn version was complicated since it needed a install
 
 Doing both samples annotated in both settings had been ideal but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. The initial partition is between the Archaea and the Bacteria annotations with the idea that if the binning was good enough we would  have large scale clustered leaves inserted into the PhyloPhlAn tree. This was not the result however.
 
-The Archaea setting annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with major annotation or at least plausible guesses.
+The Archaea setting annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
 
 | Sample | Annotation |
 | ------------- | ------------- |
