@@ -266,6 +266,20 @@ The differences in COG annotations between Archaea and Bacteria is naturally sta
 # Phylogenetics
 The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. A FigTree image can be downloaded from its GitHub repository and starting the program will initiate a necessary JME download if not already installed.
 
+The code below shows the supplemtary CheckM call in the bash script, the output folder is the one specified during lineage_:wf pipeline tree command. For the output -o we want the genome tree in Newick format decorated with taxonomy strings.
+
+```
+checkm tree_qa \
+ -o 4 \
+ --file /home/tola2495/GenomeAnalysisVT2022/analyses/04_phylogenetic_placement/220429_RR4342129_checkm.tree \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/02_checkm/220426_checkm_RR4342129
+
+checkm tree_qa \
+ -o 4 \
+ --file /home/tola2495/GenomeAnalysisVT2022/analyses/04_phylogenetic_placement/220429_RR4342133_checkm.tree \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/02_checkm/220426_checkm_RR4342133
+```
+
 Since all support values are identical 1 it was impractical to collapse the tree, but instead the cladogram setting was cropped to produce schematic trees which can be rooted in the Archaea outgroup.
 
 | RR4342129 checkm tree  | RR4342133_checkm tree |
