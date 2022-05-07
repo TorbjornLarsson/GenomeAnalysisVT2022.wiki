@@ -300,7 +300,7 @@ We can confidently assume Thaumarchaeota (Nitrosopumilales) exists in both sampl
 
 As a sanity check, the paper S1 tree contains these labels as well, including a single Bacteria Planctomycetes Planctomycetia Planctomycetales Planctomycetaceae Pirellula staleyi DSM 6068 with high support values. The expression analysis by RNA coverage will not suffer greatly from erroneous ID since we lack statistical power to confidently estimate significance in differential expression, it will still serve as a study example for the project purposes.
 
-It is unfortunate that the old PhyloPhlAn has a fixed database since on way to improve the overall tree would have been to add newly found proteins that are vertically descendent. Instead we can use targeted Blast sequence alignments of such proteins to refine the taxonomic identifications, which is now the extended plan.
+It is unfortunate that the old PhyloPhlAn has a fixed database since one way to improve the overall tree would have been to add newly found proteins that are vertically descendent. Instead we can use targeted Blastp sequence alignments of such proteins to refine the taxonomic identifications, which is now the extended plan and complements earlier annotation.
 
 
 # References
