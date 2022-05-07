@@ -291,7 +291,7 @@ Despite the different sample locations the trees reflect the marker gene sets bu
 ### PhyloPhlAn
 Resorting to an old PhyloPhlAn version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
 
-However the final call is simple, after traversing to the output directory which phyloplan is called from.
+However the final call is simple, after traversing to the output directory which PhyloPhlAn is called from. Due to an upcoming maintenance shutdown we could run many cores, and with the --integrate option we get the placements inserted into in PhyloPhlAn's tree.
 
 ```
 phylophlan.py \
