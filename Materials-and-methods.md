@@ -242,7 +242,7 @@ From our binned 57 genomes we have a reduced set of 8 more or less complete and 
 # Annotation
 Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of - or as a complement to - the more limited CheckM predictions.
 
-Now we want to annotate each bin features in Prokka [25]. We go through each bin twice, first for default kingdom Bacteria, then for Archaea. Below is an exerpt of code for one of the four parts of the entire bash script. The option --metagenome improve gene predictions for highly fragmented genomes.
+Now we want to annotate each bin features in Prokka [25]. We go through each bin twice, first for default kingdom Bacteria, then for Archaea. Below is an excerpt of code for one of the four parts of the entire bash script. The option --metagenome improve gene predictions for highly fragmented genomes.
 
 ```
 mkdir ~/GenomeAnalysisVT2022/analyses/05_annotation/prokka/RR4342129_Bacteria
