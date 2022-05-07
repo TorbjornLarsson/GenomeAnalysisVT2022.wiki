@@ -192,6 +192,17 @@ _RRR4342133 assembly final contig traversal graph_
 # Binning
 After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. MetaBAT is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
 
+Binning was done each assembly at a time in two scripts due to issues with lack of disk space. The code below shows the MetaBAT call in the bash script. Two threads were used, the -m option takes the filtered contigs lengths into consideration, and we want a verbose log as well as the unbinned contigs.
+```
+/sw/apps/bioinfo/MetaBat/2.12.1/rackham/runMetaBat.sh \
+-t 2 \
+-m 1500 \
+-v \
+--unbinned \
+/home/tola2495/GenomeAnalysisVT2022/analyses/02_dna_assembly/01_megahit/220410_RR4342129_dna_assembly.megahit_asm/final.contigs.fa \
+/home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/01_metabat/220421_RR4342129_aln_sorted.bam
+```
+
 ## Binning results
 The RR4342129 sample assembly has 161952 contigs in final.contigs.fa and the RR4342133 sample assembly has 166148. 
 
@@ -204,6 +215,24 @@ As a comparison the paper recovered 76 genomes in 6 samples against our 57 genom
 ## Binning evaluation.
 Useful bins would be estimated against completeness and contamination, here by running ChecKM [23]. Before running CheckM files were renamed so that leading dots were replaced with underscore. Instead of calling the script with source of the shell €PATH the needed subshell $PATH were fully declared for each sample folder to make sure it works however used.
 
+The code below shows the CheckM call in the bash script. Since we start with the memory intensive “lineage_wf” analysis, we use 4 cores and the flag “--reduced_tree”. We also specify the fasta file ending which is different from the assumed .faa defualt,
+
+```
+checkm lineage_wf \
+ -t 4 \
+ -x fa \
+ --reduced_tree \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/01_metabat/220422_metabat_RR4342129/final.contigs.fa.metabat-bins--unbinned \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/02_checkm/220426_checkm_RR4342129
+
+checkm lineage_wf \
+ -t 4 \
+ -x fa \
+ --reduced_tree \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/01_metabat/220422_metabat_RR4342133/final.contigs.fa.metabat-bins--unbinned \
+ /home/tola2495/GenomeAnalysisVT2022/analyses/03_binning/02_checkm/220426_checkm_RR4342133
+```
+
 CheckM uses lineage-specific marker genes to do the estimates instead of universal ones, but group them to provide a set of independent evidences [24]. The marker sets were identified by single-copy presence in ≥ 97% of descendent genomes, which means absence is an estimate of incompleteness and multi-copy presence of contamination. To try to eliminate cases of multiple-copy genes from closely related strains or species a measure of strain heterogeneity based on Average Amino Acid Identity (AAI) is used. The paper has evaluated their method to be robust in prokaryotes to > 70 % incompleteness and < 10% contamination, so values inside that range can be compared at that clustering level of the marker sets but not outside that range.
 
 The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 bins with no detectable and 6 bins with high or very high contamination. The RR4342133 sample assembly has 7 near complete and 12 partial bins. It has 6 bins with no detectable and 5 bins with high or very high contamination.  What appears to be incomplete bins from the marker set can be caused by binning eukaryotes or plasmids. In a more extensive project CheckM can be used as in the paper to try clean bins with high or very high contamination by a combination of methods targeting contig outliers for various measures. 
@@ -211,20 +240,28 @@ The RR4342129 sample assembly has 2 near complete and 11 partial bins. It has 7 
 From our binned 57 genomes we have a reduced set of 8 more or less complete and uncontaminated genomes in RR4342129 and 17 in RR4342133. The software use its lineage-specific marker genes to give a ID of the bins which for these near complete bins can be useful for early evaluation. Due to the grouping over lineage descendants the ID is coarse and not to be confused with standard phylogeny methods to establish ID.
 
 # Annotation
-Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of - or as a complemet to - the more limited CheckM predictions.
+Originally planned to occur after phylogenetic placement, which information starts to become available after passing binning evaluation, annotation became advantageous since the available phylogenetic software is not the original version that could use contigs. Annotation will give predicted protein faa FASTA file of the translated CDS sequences which can be used instead of - or as a complement to - the more limited CheckM predictions.
 
-To think about:
-- What types of features are detected by the software? Which ones are more reliable
-a priori?
-- How many features of each kind are detected in your contigs? Do you detect the
-same number of features as the authors? How do they differ?
-- Why is it more difficult to do the functional annotation in eukaryotic genomes?
-- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
-would you tackle that problem?
-- How can you evaluate the quality of the obtained functional annotation?
-- How comparable are the results obtained from two different structural annotation
-softwares?
+Now we want to annotate each bin features in Prokka [25]. We go through each bin twice, first for default kingdom Bacteria, then for Archaea. Below is an exerpt of code for one of the four parts of the entire bash script. The option --metagenome improve gene predictions for highly fragmented genomes.
 
+```
+mkdir ~/GenomeAnalysisVT2022/analyses/05_annotation/prokka/RR4342129_Bacteria
+cd ~/GenomeAnalysisVT2022/analyses/03_binning/01_metabat/220422_metabat_RR4342129/final.contigs.fa.metabat-bins--unbinned
+for RR4342129_file in *.fa
+do
+prokka \
+--metagenome \
+--cpus 2 \
+--prefix RR4342129_Bacteria \
+--outdir ~/GenomeAnalysisVT2022/analyses/05_annotation/prokka/RR4342129_Bacteria/"$RR4342129_file" \
+$RR4342129_file
+done
+```
+Prokka is an analysis pipeline that combines several tools to give prokaryote structural as well as functional annotation that due can be used for metagenomes. It produces an ensemble of various files. Most interesting for this project is summary reports in text files, nucleotide fasta files for all the predicted transcripts, protein fasta files for the CDS transcripts and tab separated files for the annotation of the predicted transcripts (CDS, rRNA, tRNA, tmRNA, misc_RNA). Since we don't do eukaryotes we don't have problems with introns and transcript variants but it remains likely that housekeeping genes are more reliable annotations.
+
+Typical annotations had ~ 1000 genes per bin, which under the sampling hypothesis gives a gene number ~ 180,000 comparable to the paper total of 140,347 genes, which unfortunately is the level of comparison detail without making the exact taxonomic identifications as they have for the new organisms they concentrate on after their preliminary analysis. For instance, they identify rRNA through CheckM instead. 
+
+The differences in COG annotations between Archaea and Bacteria is naturally stark, which of course isn't the case for the hypothetical proteins that are fully uncharacterized or containing such domains. Doing targeted Blastp searches or using EggNOGmapper for complementary finding of orthologous genes is a good complement that may resolve some of these problems, however many proteins are simply still uncharacterized. Instead assessing quality of the functional annotation can be tackled in various ways from experimentally verification to mapping the structural distances for functionally coordinated genes which tend to be closer in prokaryotes.
 
 # Phylogenetics
 The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. A FigTree image can be downloaded from its GitHub repository and starting the program will initiate a necessary JME download if not already installed.
@@ -240,9 +277,9 @@ Despite the different sample locations the trees reflect the marker gene sets bu
 ### PhyloPhlAn
 Resorting to an old PhyloPhlAn version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
 
-Doing both samples annotated in both settings had been ideal but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. The initial partition is between the Archaea and the Bacteria annotations with the idea that if the binning was good enough we would  have large scale clustered leaves inserted into the PhyloPhlAn tree. This was not the result however.
+Doing both samples annotated in both settings could have given a more precise placement but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. Choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean.
 
-The Archaea setting annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
+The annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
 
 | Sample | Annotation |
 | ------------- | ------------- |
@@ -261,16 +298,9 @@ The Archaea setting annotated bins contains 13 clusters of bins across the tree,
 
 We can confidently assume Thaumarchaeota (Nitrosopumilales) exists in both samples, as well as Gammaproteobacteria and Planctomycetes despite that they are found in the Archaea annotation setting. One bin was present in two clusters and a potential cause is implied by the Bandage analysis which revealed large contig chimeras where relatively short overlapping sequences with high coverage remain unresolved.
 
-As a sanity check, the paper S1 tree contains these labels as well, including a single Bacteria Planctomycetes Planctomycetia Planctomycetales Planctomycetaceae Pirellula staleyi DSM 6068 with high support values.
+As a sanity check, the paper S1 tree contains these labels as well, including a single Bacteria Planctomycetes Planctomycetia Planctomycetales Planctomycetaceae Pirellula staleyi DSM 6068 with high support values. The expression analysis by RNA coverage will not suffer greatly from erroneous ID since we lack statistical power to confidently estimate significance in differential expression, it will still serve as a study example for the project purposes.
 
-
-
-To think about:
-- How precise are the taxonomic ID’s you got?
-- How could you improve them?
-- What are the implications of erroneous IDs to the analyses?
-
-
+It is unfortunate that the old PhyloPhlAn has a fixed database since on way to improve the overall tree would have been to add newly found proteins that are vertically descendent. Instead we can use targeted Blast sequence alignments of such proteins to refine the taxonomic identifications, which is now the extended plan.
 
 
 # References
@@ -298,4 +328,4 @@ To think about:
 22. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4556158/
 23. https://github.com/Ecogenomics/CheckM/wiki
 24. https://genome.cshlp.org/content/25/7/1043.full.pdf
-
+25. Seemann T (2014) Prokka: rapid prokaryotic genome annotation. Bioinformatics. 30(14):2068-9.
