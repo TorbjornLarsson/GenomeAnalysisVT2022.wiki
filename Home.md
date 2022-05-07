@@ -84,3 +84,5 @@ https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176154
 * 220415 MetaQUAST and Bandage information reviewed. Updated wiki.
 * 220424 Binning is done. Erased large intermediary data files. Updated wiki. Uploaded changes.
 * 220429 Binning evaluations is done. Updated wiki. Uploaded changes.
+* 220430 Annotation is done.
+* 220407 Placement is done. Uploaded changes for both annotation and placement. Updated wiki.
