@@ -291,6 +291,16 @@ Despite the different sample locations the trees reflect the marker gene sets bu
 ### PhyloPhlAn
 Resorting to an old PhyloPhlAn version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
 
+However the final call is simple, after traversing to the output directory which phyloplan is called from.
+
+```
+phylophlan.py \
+--integrate \
+--taxonomic_analysis \
+--nproc 8 \
+metagenome
+```
+
 Doing both samples annotated in both settings could have given a more precise placement but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. Choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean.
 
 The annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
