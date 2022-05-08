@@ -289,7 +289,7 @@ Since all support values are identical 1 it was impractical to collapse the tree
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more branching complexity.
 
 ### PhyloPhlAn
-Resorting to an old PhyloPhlAn [26] version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
+Resorting to an old PhyloPhlAn [26-27] version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
 
 However the final call is simple, after traversing to the output directory which PhyloPhlAn is called from. Due to an upcoming maintenance shutdown we could run many cores, and with the --integrate option we get the placements inserted into in PhyloPhlAn's tree.
 
@@ -301,7 +301,7 @@ phylophlan.py \
 metagenome
 ```
 
-Since the produced protein sequences are the same, choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean. Each tree had 3198 unique proteins out of 3230 provided and 6 bad splits out of 3195 used alignemnets. The worst delta-LogLk 0.751, which is fairly good but of course biased by the massive PhyloPhlAn tree we insert sequences into.
+Since the produced protein sequences are the same, choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean. Each tree had 3198 unique proteins out of 3230 provided and 6 bad splits out of 3195 used alignemnets. The worst delta-Log Lk likelihood is 0.752, which is fairly good albeit a lower value had been prefered. It can be biased by the massive PhyloPhlAn tree we insert sequences into.
 
 The annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
 
@@ -354,3 +354,7 @@ It is unfortunate that the old PhyloPhlAn has a fixed database since one way to 
 24. https://genome.cshlp.org/content/25/7/1043.full.pdf
 25. Seemann T (2014) Prokka: rapid prokaryotic genome annotation. Bioinformatics. 30(14):2068-9.
 26. https://github.com/biobakery/phylophlan
+27. Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0 Francesco Asnicar, Andrew Maltez Thomas, 
+    Francesco Beghini, Claudia Mengoni, Serena Manara, Paolo Manghi, Qiyun Zhu, Mattia Bolzan, Fabio Cumbo, Uyen May, Jon G. Sanders, Moreno Zolfo, 
+    Evguenia Kopylova, Edoardo Pasolli, Rob Knight, Siavash Mirarab, Curtis Huttenhower, and Nicola Segata Nat Commun 11, 2500 (2020) 
+    DOI: https://doi.org/10.1038/s41467-020-16366-7
