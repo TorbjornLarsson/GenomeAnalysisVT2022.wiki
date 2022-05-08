@@ -36,7 +36,7 @@ The course is 2 months long.
 ## Analyses
 Workflow
 
-![220417 Project workflow](https://user-images.githubusercontent.com/25792353/163717732-fc4e5b4f-269f-4d05-a419-51e5606e513e.png)
+![220508 Project workflow](https://user-images.githubusercontent.com/25792353/167295171-ed3f5611-5700-49f0-b078-db7cc07f536a.png)
 
 ### Basic analyses 
 These end with expression analysis to fulfill the project aim. Phylogenetic placement informs annotation (and vice versa), but the analyses can proceed in parallel depending on resources. Analysis of expression levels is done in BWA, we have no splicing and no read counting for differential analysis due to insufficient resolution.
