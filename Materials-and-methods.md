@@ -301,7 +301,7 @@ phylophlan.py \
 metagenome
 ```
 
-Since the produced protein sequences are the same, choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean. Each tree had 3198 unique proteins out of 3230 provided and 6 bad splits out of 3195 used alignemnets. The worst delta-Log Lk likelihood is 0.752, which is fairly good albeit a lower value had been prefered. It can be biased by the massive PhyloPhlAn tree we insert sequences into.
+Since the produced protein sequences are the same, choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean. Each tree had 3198 unique proteins out of 3230 provided and 6 bad splits out of 3195 used alignments. The worst delta-Log Lk likelihood is 0.752, which is higher than the ideal but not catastrophically so.
 
 The annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
 
