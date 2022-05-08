@@ -301,7 +301,7 @@ phylophlan.py \
 metagenome
 ```
 
-Doing both samples annotated in both settings could have given a more precise placement but similarly to the assembly the available memory wasn't sufficient, however this time it was the work memory. Choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean.
+Since the produced protein sequences are the same, choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean. Each tree had 3198 unique proteins out of 3230 provided and 6 bad splits out of 3195 used alignemnets. The worst delta-LogLk 0.751, which is fairly good but of course biased by the massive PhyloPhlAn tree we insert sequences into.
 
 The annotated bins contains 13 clusters of bins across the tree, 8 of which contains both samples. Since 1 cluster is a potentially long branch attraction between a low imputed confidence bin and incomplete high imputed confidence bins it will be disregarded here. But it seems while the binning was problematic the placement can correct for some of that. The remaining 12 clusters are fairly coherent annotated and listed below with majority annotation or at least plausible guesses.
 
