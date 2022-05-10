@@ -358,7 +358,7 @@ BWA-MEM, which is the latest, is generally recommended for high-quality queries 
 bwa index ref.fa
 bwa mem ref.fa read1.fq read2.fq > aln-pe.sam
 
-##Post-mapping analyses
+## Post-mapping analyses
 SAMtools provides various utilities for manipulating alignments in the SAM format,
 including sorting, merging, indexing and generating alignments in a per-position
 format.
@@ -375,7 +375,7 @@ To think about:
 fastq quality?
 - How are these variantes distributed along the genome?
 
-##Read counting
+## Read counting
 After mapping RNA reads to a reference, you might want to know how many reads map to
 different genomic features (i. e. genes) or to a specific contigs, for example. That’s an
 essential step for looking at the expression of particular genes and doing a differential
