@@ -326,6 +326,79 @@ As a sanity check, the paper S1 tree contains these labels as well, including a 
 
 It is unfortunate that the old PhyloPhlAn has a fixed database since one way to improve the overall tree would have been to add newly found proteins that are vertically descendent. Instead we can use targeted Blastp sequence alignments of such proteins to refine the taxonomic identifications, which is now the extended plan and complements earlier annotation.
 
+# Expression
+
+## Mapping
+Aligning reads against a reference can be something you want to do either to determine the
+reads coverage, to improve or correct an assembly, or to account for differential expression
+of certain genes, among others. Something important you need to consider here is what kind
+of organism you are working with, because that will determine what software is more suitable
+for you.
+
+BWA is a package for mapping low-divergent sequences against a reference
+genome, as long as they do not contain an exon-intron structure. It will be extensively
+used across these labs to map reads against assembled genomes with different
+purposes.
+
+To think about:
+- What percentage of your reads map back to your contigs? Why do you think that
+is?
+- What potential issues can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?
+- What percentage of reads map to genes?
+- How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?
+- What do you interpret from your read coverage differences across the genome?
+- Do you see big differences between replicates?
+
+http://bio-bwa.sourceforge.net/bwa.shtml
+
+BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate.
+bwa index ref.fa
+bwa mem ref.fa read1.fq read2.fq > aln-pe.sam
+
+##Post-mapping analyses
+SAMtools provides various utilities for manipulating alignments in the SAM format,
+including sorting, merging, indexing and generating alignments in a per-position
+format.
+
+https://github.com/samtools/samtools
+http://www.htslib.org/doc/samtools-flagstat.html
+
+To think about:
+- What is the structure of a SAM file, and how does it relate to a BAM file?
+- What is the structure of vcf and bcf files?
+- How many SNPs and INDELs do you get?
+- How is the quality of those variants?
+- What is the difference between the variant quality, the mapping quality and the
+fastq quality?
+- How are these variantes distributed along the genome?
+
+##Read counting
+After mapping RNA reads to a reference, you might want to know how many reads map to
+different genomic features (i. e. genes) or to a specific contigs, for example. That’s an
+essential step for looking at the expression of particular genes and doing a differential
+expression analysis.
+
+HTSeq is a Python package that will be used for counting reads that map on
+genomic features.
+
+To think about:
+- What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?
+- In the metagenomics project, the data doesn’t offer enough statistical power for a
+differential expression analysis. Why not? What can you still tell from the data only
+from the read counts?
+
+https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
+
+
+
+
+
+
+
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
