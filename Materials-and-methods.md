@@ -436,3 +436,6 @@ https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
     Francesco Beghini, Claudia Mengoni, Serena Manara, Paolo Manghi, Qiyun Zhu, Mattia Bolzan, Fabio Cumbo, Uyen May, Jon G. Sanders, Moreno Zolfo, 
     Evguenia Kopylova, Edoardo Pasolli, Rob Knight, Siavash Mirarab, Curtis Huttenhower, and Nicola Segata Nat Commun 11, 2500 (2020) 
     DOI: https://doi.org/10.1038/s41467-020-16366-7
+
+https://htseq.readthedocs.io/en/release_0.11.1/count.html
+http://software.broadinstitute.org/software/igv/LoadData
