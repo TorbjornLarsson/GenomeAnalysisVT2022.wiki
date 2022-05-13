@@ -439,3 +439,4 @@ https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
 
 https://htseq.readthedocs.io/en/release_0.11.1/count.html
 http://software.broadinstitute.org/software/igv/LoadData
+https://galaxyproject.org/learn/datatypes/
