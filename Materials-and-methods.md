@@ -289,7 +289,7 @@ Since all support values are identical 1 it was impractical to collapse the tree
 Despite the different sample locations the trees reflect the marker gene sets but the hypoxic sample appears to show more branching complexity.
 
 ### PhyloPhlAn
-Resorting to an old PhyloPhlAn [26-27] version was complicated since it needed a installation directory clone with symbolic limking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
+Resorting to an old PhyloPhlAn [26-27] version was complicated since it needed a installation directory clone with symbolic linking to the installation in order to work, and therefore an installation script was prepared. Similarly the old version doesn't run from nucleotide sequences and therefore the annotated proteins were used. They were moved and renamed with yet another script so that the different annotation settings of Archaea and Bacteria as well as the correct file ending was supplied.
 
 However the final call is simple, after traversing to the output directory which PhyloPhlAn is called from. Due to an upcoming maintenance shutdown we could run many cores, and with the --integrate option we get the placements inserted into in PhyloPhlAn's tree.
 
@@ -329,6 +329,11 @@ It is unfortunate that the old PhyloPhlAn has a fixed database since one way to 
 # Expression
 
 ## Mapping
+
+![RR4342129_bin_1_mapped_reads](https://user-images.githubusercontent.com/25792353/168311850-eb03ad41-6e56-4fc0-b232-e2dea8526856.png)
+
+_RR4342129 bin 1 mapped reads_
+
 Aligning reads against a reference can be something you want to do either to determine the
 reads coverage, to improve or correct an assembly, or to account for differential expression
 of certain genes, among others. Something important you need to consider here is what kind
