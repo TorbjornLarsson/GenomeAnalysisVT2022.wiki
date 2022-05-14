@@ -370,7 +370,7 @@ Then HTSeq was used count the mapped reads. The respective file names produced b
 htseq-count -n 2 --mode union --order pos -type CDS --idattr ID --counts_output OUTPUT_FILENAME <alignment_file> <gff_file>, 
 ```
 
-In most bins single reads were found that did not have an aligned mate, but a few bins and especially the unbinned problematic contigs had several thousands such reads. The counts varied between 0 or 1 for most annotated genes and several tens for some which could be expressing. With such low counts we can't easily or at all tell statistical significant differences between samples. 
+In most bins single reads were found that did not have an aligned mate, but a few bins and especially the unbinned problematic contigs had several thousands such reads. The counts varied between 0 or 1 for most annotated genes and several tens for some which could be expressing. With such low counts we can't easily or at all tell statistically significant differences between samples. 
 
 About half of the aligned reads mapped to genes in these dense genomes prokaryote contigs. The remaining reads can be non-annotated genes, random matches, et cetera.
 
