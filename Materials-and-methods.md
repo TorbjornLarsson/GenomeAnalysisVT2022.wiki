@@ -329,81 +329,57 @@ It is unfortunate that the old PhyloPhlAn has a fixed database since one way to 
 # Expression
 
 ## Mapping
+A powerful way to know more about a sampled metagenomic community is to align transcript reads against aligned bin contigs. Since we study prokaryote communities the BWA-MEM is a software that works fast on Illumina reads [28]. It needs to be complemented with the extensive samtools package that handles genomic data [29]. 
+
+A script combined those two to produce memory efficient BAM files wth the following looped central call when running on 2 cores with -@ 1 adding an extra core for samtools. The bwa index call is a necessary prerequisite for the bwa mem call. samtools view are called with the --with-header to make sure the BAM files will have the header information, and the output SAM file is piped to the samtools sort call to output a BAM format file with the -o option. Finally the samtools index and flagstat calls index the result respectively output the read statistics to the slurm file through the standard output for an aggregated overview.
+
+```
+bwa index $RR4342129_file
+bwa mem -t 2 $RR4342129_file \
+/home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/rna/RR4342137.paired.trimmed_1P.fq.gz \
+/home/tola2495/GenomeAnalysisVT2022/data/trimmed_data/rna/RR4342137.paired.trimmed_2P.fq.gz | \
+samtools view -@ 1 --with-header - | \
+samtools sort -@ 1 - -o ~/GenomeAnalysisVT2022/analyses/06_expression/bwa/RR4342129/$(basename "$RR4342129_file" .fa)_sorted.bam
+samtools index -@ 1 ~/GenomeAnalysisVT2022/analyses/06_expression/bwa/RR4342129/$(basename "$RR4342129_file" .fa)_sorted.bam
+samtools flagstat -@ 1 ~/GenomeAnalysisVT2022/analyses/06_expression/bwa/RR4342129/$(basename "$RR4342129_file" .fa)_sorted.bam
+```
+
+The read statistics spread as one could expect between parts of percent to several percent over the tens of bins in each sample. One benefit of studying the prokaryotic genomes is that the genomes are dense and for the genes without splice variants that combine to degrade the mapped read counts.
+
+## Read counting
+To get more detailed information about gene expression we can count the reads that map to genes.
+
+That can be done with the Python package HTSeq [30]. In order to do that we can combine the Prokka GFF genomic features files, properly transformed and relabeled in HTSeq options, with the indexed BAM files [31].
+
+First the ##FASTA sequence end of the GFF files was removed in local script. The central loop call was based on grep-ing the line number.
+```
+for file in *.gff
+do
+cp $file ../
+first=$(grep -n -m 1 '##FASTA' $file | cut -d ":" -f 1)
+head -n $first $file > ../result.gff
+tg1="$(basename $file .gff)"
+tg2="/home/tola2495/GenomeAnalysisVT2022/analyses/06_expression/htseq"
+tg3="${tg2}/${tg1}_$(basename $dir .fa).gff"
+mv ../result.gff "$tg3"
+done
+```
+
+Then HTSeq was used count the mapped reads. The respective file names produced by an IFS string list, and the script was run with 2 cores and the recommended union mode that identifies ambigious reads aligning to two genes or ambigiously. The type and id labels were given with type and idattr options.
+```
+htseq-count -n 2 --mode union --order pos -type CDS --idattr ID --counts_output OUTPUT_FILENAME <alignment_file> <gff_file>, 
+```
+
+In most bins single reads were found that did not have an aligned mate, but a few bins and especially the unbinned problematic contigs had several thousands such reads. The counts varied between 0 or 1 for most annotated genes and several tens for some which could be expressing. With such low counts we can't easily or at all tell statistical significant differences between samples. About half of the aligned reads mapped to genes in these dense genomes prokaryote contigs.
+
+## Post-mapping analyses
+At this point it was beneficial to visualize the mapping, which was done using the bam and bam bai index files against the contig faa files with the locally installed IGV package [32].
 
 ![RR4342129_bin_1_mapped_reads](https://user-images.githubusercontent.com/25792353/168311850-eb03ad41-6e56-4fc0-b232-e2dea8526856.png)
 
 _RR4342129 bin 1 mapped reads_
 
-Aligning reads against a reference can be something you want to do either to determine the
-reads coverage, to improve or correct an assembly, or to account for differential expression
-of certain genes, among others. Something important you need to consider here is what kind
-of organism you are working with, because that will determine what software is more suitable
-for you.
-
-BWA is a package for mapping low-divergent sequences against a reference
-genome, as long as they do not contain an exon-intron structure. It will be extensively
-used across these labs to map reads against assembled genomes with different
-purposes.
-
-To think about:
-- What percentage of your reads map back to your contigs? Why do you think that
-is?
-- What potential issues can cause mRNA reads not to map properly to genes in the
-chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?
-- What percentage of reads map to genes?
-- How many reads do not map to genes? What does that mean? How does that
-relate to the type of sequencing data you are mapping?
 - What do you interpret from your read coverage differences across the genome?
-- Do you see big differences between replicates?
-
-http://bio-bwa.sourceforge.net/bwa.shtml
-
-BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate.
-bwa index ref.fa
-bwa mem ref.fa read1.fq read2.fq > aln-pe.sam
-
-## Post-mapping analyses
-SAMtools provides various utilities for manipulating alignments in the SAM format,
-including sorting, merging, indexing and generating alignments in a per-position
-format.
-
-https://github.com/samtools/samtools
-http://www.htslib.org/doc/samtools-flagstat.html
-
-To think about:
-- What is the structure of a SAM file, and how does it relate to a BAM file?
-- What is the structure of vcf and bcf files?
-- How many SNPs and INDELs do you get?
-- How is the quality of those variants?
-- What is the difference between the variant quality, the mapping quality and the
-fastq quality?
-- How are these variantes distributed along the genome?
-
-## Read counting
-After mapping RNA reads to a reference, you might want to know how many reads map to
-different genomic features (i. e. genes) or to a specific contigs, for example. That’s an
-essential step for looking at the expression of particular genes and doing a differential
-expression analysis.
-
-HTSeq is a Python package that will be used for counting reads that map on
-genomic features.
-
-To think about:
-- What is the distribution of the counts per gene? Are most genes expressed? How
-many counts would indicate that a gene is expressed?
-- In the metagenomics project, the data doesn’t offer enough statistical power for a
-differential expression analysis. Why not? What can you still tell from the data only
-from the read counts?
-
-https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
-
-
-
-
-
-
-
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -436,7 +412,8 @@ https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
     Francesco Beghini, Claudia Mengoni, Serena Manara, Paolo Manghi, Qiyun Zhu, Mattia Bolzan, Fabio Cumbo, Uyen May, Jon G. Sanders, Moreno Zolfo, 
     Evguenia Kopylova, Edoardo Pasolli, Rob Knight, Siavash Mirarab, Curtis Huttenhower, and Nicola Segata Nat Commun 11, 2500 (2020) 
     DOI: https://doi.org/10.1038/s41467-020-16366-7
-
-https://htseq.readthedocs.io/en/release_0.11.1/count.html
-http://software.broadinstitute.org/software/igv/LoadData
-https://galaxyproject.org/learn/datatypes/
+28. http://bio-bwa.sourceforge.net/bwa.shtml
+29. https://github.com/samtools/samtools
+30. https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
+31. https://galaxyproject.org/learn/datatypes/
+32. http://software.broadinstitute.org/software/igv/LoadData
