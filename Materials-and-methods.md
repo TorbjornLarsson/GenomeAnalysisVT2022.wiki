@@ -379,7 +379,7 @@ At this point it was beneficial to visualize the mapping, which was done using t
 
 _RR4342129 bin 1 mapped reads_
 
-- What do you interpret from your read coverage differences across the genome?
+The example show a zoomed in part of the genome where the upper track is the read count and the lower is the mapped reads, with colors indicating variants and gaps and strengthening the hypothesis of found expression.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
