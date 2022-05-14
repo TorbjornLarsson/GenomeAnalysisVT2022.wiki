@@ -365,7 +365,7 @@ mv ../result.gff "$tg3"
 done
 ```
 
-Then HTSeq was used count the mapped reads. The respective file names produced by an IFS string list instead of the more laborious procedure used above, and the script was run with 2 cores and the recommended union mode which identifies ambigious reads (aligning to two genes or ambigiously). The type and id labels were given with type and idattr options.
+Then HTSeq was used count the mapped reads. The respective file names were produced by an IFS string list instead of the more laborious procedure used above, and the script was run with 2 cores and the recommended union mode which identifies ambiguous reads (aligning to two genes or ambiguously). The type and id labels were given with type and idattr options.
 ```
 htseq-count -n 2 --mode union --order pos -type CDS --idattr ID --counts_output OUTPUT_FILENAME <alignment_file> <gff_file>, 
 ```
