@@ -375,7 +375,7 @@ In most bins single reads were found that did not have an aligned mate, but a fe
 About half of the aligned reads mapped to genes in these dense genomes prokaryote contigs. The remaining reads can be non-annotated genes, random matches, et cetera.
 
 ## Post-mapping analyses
-At this point it was beneficial to visualize the mapping, which was done using the bam and bam bai index files against the contig faa files with the locally installed IGV package [32].
+At this point it was beneficial to visualize the mapping, which was done using the bam and bam bai index files against the contig fa nucleotide sequence files with a locally installed IGV package [32].
 
 ![RR4342129_bin_1_mapped_reads](https://user-images.githubusercontent.com/25792353/168311850-eb03ad41-6e56-4fc0-b232-e2dea8526856.png)
 
