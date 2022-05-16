@@ -389,7 +389,7 @@ Deep phylogenies can be elaborated on by finding new genomes such as in metageno
 
 Instead we will refine taxonomic ID of a selected assembled genome. The largest signal in terms of bins that group together in placement is 7 bins from the hypoxic sample and 2 from the anoxic that are annotated as d__Archaea.p__Crenarchaeota.c__Thaumarchaeota.o__Nitrosopumilales.f__Nitrosopumilaceae.g__?.s__?.t__? with high confidence protein fragments and short tree branches. The paper has two close leaves of a similar annotation in its 16S syntenic protein concatenation maximum likelihood tree, an Archaea Thaumarchaeota Nitrosopumilales Nitrosopumilaceae Nitrosopumilus sp. MY1 MY1 with 100 % support and an Archaea Thaumarchaeota Nitrosopumilales Nitrosopumilaceae Candidatus Nitrosopumilus koreensis AR1 with 100 % support. The NCBI database [1] contains several whole genomes from these and related taxons and the bin set contains some high confidence annotated fragments of some of them. Therefore it is feasible to improve the resolution around these bins to test that the annotation is correct and to see if we can resolve it better.
 
-The tentative plan is to produce a simple and by necessity still coarse 16S tree with the L3, L5, L6 syntenic genes and the bins, 5 Nitrosopumilus, 4 other Thaumarchaeota and 1 Eucharyota outgroup. If any of those genes are lacking the bin can be excluded from further analysis.
+The tentative plan is to produce a simple and by necessity still coarse 16S tree with the L3, L5, L6 syntenic genes and the bins, 5 Nitrosopumilus, 4 other Thaumarchaeota and 1 Euarchaeota outgroup. If any of those genes are lacking the bin can be excluded from further analysis.
 
 
 # References
