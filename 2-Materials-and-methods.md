@@ -410,11 +410,11 @@ We can see that the concatenation agree with good support that the oxic D1 sampl
 The refine ID project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
 
 ## Refine annotation
-Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample while clustering together in the tree was run through the eggNOGmapper web service [37] at EMBL.
+Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample while clustering together in the tree was run through the eggNOGmapper web service [37] at EMBL. Functional annotation was performed using emapper-2.1.7 [38] based on eggNOG orthology data [39]. Sequence searches were performed using [40]. Gene prediction was performed using [41].
 
 The functional annotations for both bins show several proteins that are involved in use of ammonia as nitrogen source.
 
-Both the refined ID and refined annotation were supported by species descriptions [38].
+Both the refined ID and refined annotation were supported by species descriptions [42].
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -457,4 +457,16 @@ Both the refined ID and refined annotation were supported by species description
 35. https://mafft.cbrc.jp/alignment/server/
 36. Katoh et al. (2005) describes G-INS-i, L-INS-i, E-INS-i and Mafft-homologs.
 37. http://eggnog-mapper.embl.de/
-38. https://en.wikipedia.org/wiki/Nitrosopumilus
+38. eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale.
+    Carlos P. Cantalapiedra, Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, Jaime Huerta-Cepas. 2021. 
+    Molecular Biology and Evolution, msab293, https://doi.org/10.1093/molbev/msab293
+39. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. 
+    Jaime Huerta-Cepas, Damian Szklarczyk, Davide Heller, Ana Hernandez-Plaza, Sofia K Forslund, Helen Cook, Daniel R Mende, Ivica Letunic, Thomas
+    Rattei, Lars J Jensen, Christian von Mering and Peer Bork. 
+    Nucleic Acids Research, Volume 47, Issue D1, 8 January 2019, Pages D309-D314, https://doi.org/10.1093/nar/gky1085 
+40. Sensitive protein alignments at tree-of-life scale using DIAMOND.
+    Buchfink B, Reuter K, Drost HG. 2021.
+    Nature Methods 18, 366–368 (2021). https://doi.org/10.1038/s41592-021-01101-x
+41. Prodigal: prokaryotic gene recognition and translation initiation site identification.
+    Hyatt et al. 2010. BMC Bioinformatics 11, 119. https://doi.org/10.1186/1471-2105-11-119.
+42. https://en.wikipedia.org/wiki/Nitrosopumilus
