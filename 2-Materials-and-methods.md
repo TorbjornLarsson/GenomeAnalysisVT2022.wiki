@@ -407,6 +407,13 @@ We can see that the concatenation agree with good support that the oxic D1 sampl
 
 The extra analysis project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
 
+# Refine annotation
+Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample was run through the eggNOGmapper web service [37] at EMBL.
+
+The functional annotation show several proteins that are involved in use of ammonia as nitrogen source.
+
+Both the refined ID and refined annotation were supported by species descriptions [38].
+
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
 2. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
@@ -447,3 +454,5 @@ The extra analysis project seems to have reached both targets of supporting the 
 34. https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/blob/main/analyses/09_refineID/Archaea_L3_blastp_test_top_hit.PNG
 35. https://mafft.cbrc.jp/alignment/server/
 36. Katoh et al. (2005) describes G-INS-i, L-INS-i, E-INS-i and Mafft-homologs.
+37. http://eggnog-mapper.embl.de/
+38. https://en.wikipedia.org/wiki/Nitrosopumilus
