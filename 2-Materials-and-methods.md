@@ -383,7 +383,9 @@ _RR4342129 bin 1 mapped reads_
 
 The example shows a zoomed in part of the bin genome where the upper track is the read count and the lower is the mapped reads, with colors indicating variants and gaps and strengthening the hypothesis of found expression in a metagenomic sampled population.
 
-# Refine ID
+# Extra analyses
+
+## Refine ID
 
 Deep phylogenies can be elaborated on by finding new genomes such as in metagenomic samples and conversely metagenomic analyses are improved by large coverage and finer resolved trees. Originally the plan was to take the opportunity to augment the whole tree by adding newly discovered syntenic genes, mostly vertically inherited, to the PhyloPhlAn placement database. However the available installation is an older version than allow this and the newer version PhyloPhlAn 3.0 hasn't been successfully installed on the HPC cluster that has the computational resources the software needs.
 
@@ -405,12 +407,12 @@ _Guide tree with bin placement among closely related Archaea. The NJ tree was pr
 
 We can see that the concatenation agree with good support that the oxic D1 sample RR4342129 bin 2 places close to Nitrosopumilus sp. and is related to a hypoxic D3 sample RR4342133 bin. Of the remaining bins the simple tree does not resolve the placement well but 4 of the 5 bins are attracted to the  Nitrosopumilus taxon.
 
-The extra analysis project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
+The refine ID project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
 
-# Refine annotation
-Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample was run through the eggNOGmapper web service [37] at EMBL.
+## Refine annotation
+Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample while clustering together in the tree was run through the eggNOGmapper web service [37] at EMBL.
 
-The functional annotation show several proteins that are involved in use of ammonia as nitrogen source.
+The functional annotations for both bins show several proteins that are involved in use of ammonia as nitrogen source.
 
 Both the refined ID and refined annotation were supported by species descriptions [38].
 
