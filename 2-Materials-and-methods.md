@@ -395,7 +395,7 @@ A test Blastp [33] protein local alignment with the RR4342129 bin 2 L3 resulted 
 
 ![image](https://user-images.githubusercontent.com/25792353/169111121-6aa5fd0b-dd8f-4b29-b24b-512897961752.png)
 
-_Placement tree showing bin placement among closely related Archaea. The NJ tree was produced with support values from 100 bootstraps._
+_Tree with bin placement among closely related Archaea. The NJ tree was produced with support values from 100 bootstraps._
 
 We can see that the concatenation agree with good support that the oxic D1 sample RR4342129 bin 2 places close to Nitrosopumilus sp. and is related to a hypoxic D3 sample RR4342133 bin. Of the remaining bins the simple tree does not resolve the placement well but 4 of the 5 bins are attracted to the  Nitrosopumilus taxon.
 
