@@ -391,6 +391,8 @@ Instead we will refine taxonomic ID of a selected assembled genome. The largest 
 
 The tentative plan is to produce a simple and by necessity still coarse 16S tree with the L3, L5, L6 syntenic genes and the bins, 5 Nitrosopumilus, 4 other Thaumarchaeota and 1 Euryarchaeota outgroup. If any of those genes are lacking the bin can be excluded from further analysis.
 
+A test Blastp [33] protein local alignment with a bin L3 resulting in a lucky support of Nitrosopumilus as well as a refinement since the top hit was from a similar metagenome stuiy in the same geographical area [34]. 
+
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -428,3 +430,4 @@ The tentative plan is to produce a simple and by necessity still coarse 16S tree
 30. https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
 31. https://galaxyproject.org/learn/datatypes/
 32. http://software.broadinstitute.org/software/igv/LoadData
+33. https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE=Proteins&PROGRAM=blastp&RUN_PSIBLAST=on
