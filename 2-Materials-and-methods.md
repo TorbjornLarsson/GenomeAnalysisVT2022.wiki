@@ -410,7 +410,7 @@ We can see that the concatenation agree with good support that the oxic D1 sampl
 The refine ID project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
 
 ## Refine annotation
-Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample while clustering together in the tree was run through the eggNOGmapper web service [37] at EMBL. Functional annotation was performed using emapper-2.1.7 [38] based on eggNOG orthology data [39]. Sequence searches were performed using [40]. Gene prediction was performed using [41].
+Based on the refined ID two selected bins that represent the D1 oxic respectively D3 hypoxic sample while clustering together in the tree was run through the eggNOGmapper web service [37] at EMBL. Its pipeline does functional annotation with emapper-2.1.7 [38] based on eggNOG orthology data [39]. Sequence searches were done with [40]. Gene prediction was done with [41].
 
 The functional annotations for both bins show several proteins that are involved in use of ammonia as nitrogen source.
 
@@ -443,10 +443,10 @@ Both the refined ID and refined annotation were supported by species description
 24. https://genome.cshlp.org/content/25/7/1043.full.pdf
 25. Seemann T (2014) Prokka: rapid prokaryotic genome annotation. Bioinformatics. 30(14):2068-9.
 26. https://github.com/biobakery/phylophlan
-27. Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0 Francesco Asnicar, Andrew Maltez Thomas, 
-    Francesco Beghini, Claudia Mengoni, Serena Manara, Paolo Manghi, Qiyun Zhu, Mattia Bolzan, Fabio Cumbo, Uyen May, Jon G. Sanders, Moreno Zolfo, 
-    Evguenia Kopylova, Edoardo Pasolli, Rob Knight, Siavash Mirarab, Curtis Huttenhower, and Nicola Segata Nat Commun 11, 2500 (2020) 
-    DOI: https://doi.org/10.1038/s41467-020-16366-7
+27. Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0 
+    Francesco Asnicar, Andrew Maltez Thomas, Francesco Beghini, Claudia Mengoni, Serena Manara, Paolo Manghi, Qiyun Zhu, Mattia Bolzan, Fabio Cumbo, Uyen 
+    May, Jon G. Sanders, Moreno Zolfo, Evguenia Kopylova, Edoardo Pasolli, Rob Knight, Siavash Mirarab, Curtis Huttenhower, and Nicola Segata 
+    Nat Commun 11, 2500 (2020) https://doi.org/10.1038/s41467-020-16366-7
 28. http://bio-bwa.sourceforge.net/bwa.shtml
 29. https://github.com/samtools/samtools
 30. https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
