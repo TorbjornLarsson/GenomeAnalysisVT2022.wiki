@@ -389,10 +389,17 @@ Deep phylogenies can be elaborated on by finding new genomes such as in metageno
 
 Instead we will refine taxonomic ID of a selected assembled genome. The largest signal in terms of bins that group together in placement is 7 bins from the hypoxic sample and 2 from the anoxic that are annotated as d__Archaea.p__Crenarchaeota.c__Thaumarchaeota.o__Nitrosopumilales.f__Nitrosopumilaceae.g__?.s__?.t__? with high confidence protein fragments and short tree branches. The paper has two close leaves of a similar annotation in its 16S syntenic protein concatenation maximum likelihood tree, an Archaea Thaumarchaeota Nitrosopumilales Nitrosopumilaceae Nitrosopumilus sp. MY1 MY1 with 100 % support and an Archaea Thaumarchaeota Nitrosopumilales Nitrosopumilaceae Candidatus Nitrosopumilus koreensis AR1 with 100 % support. The NCBI database [1] contains several whole genomes from these and related taxons and the bin set contains some high confidence annotated fragments of some of them. Therefore it is feasible to improve the resolution around these bins to test that the annotation is correct and to see if we can resolve it better.
 
-The tentative plan is to produce a simple and by necessity still coarse 16S tree with the L3, L5, L6 syntenic genes and the bins, 5 Nitrosopumilus, 4 other Thaumarchaeota and 1 Euryarchaeota outgroup. If any of those genes are lacking the bin can be excluded from further analysis.
+The tentative plan is to produce a simple and by necessity still coarse localized 16S tree with the L3, L5, L6 syntenic genes and the bins, 5 Nitrosopumilus, 4 other Thaumarchaeota and 1 Euryarchaeota outgroup. If any of those genes are lacking the bin can be excluded from further analysis.
 
-A test Blastp [33] protein local alignment with a bin L3 resulting in a lucky support of Nitrosopumilus as well as a refinement since the top hit was from a similar metagenome stuiy in the same geographical area [34]. 
+A test Blastp [33] protein local alignment with the RR4342129 bin 2 L3 resulted in a lucky support of Nitrosopumilus as well as a refinement since the top hit at 100 % identity came from a similar metagenome study of nitrification by Thaumarcheota in the same geographical area [34]. After exclusion of incomplete genomes the concatenation contained 5 bins, 4 Nitrosopumilus, 3 other Thaumarchaeota and 1 Methanobrevibacter outgroup. To accommodate gaps the alifnment was done on a web site [35] with MAFFT L-INS-i [36] and with a good alignment a simple NJ tree with 100 bootstraps to estimate support was produced by the site post-processing software.
 
+![image](https://user-images.githubusercontent.com/25792353/169111121-6aa5fd0b-dd8f-4b29-b24b-512897961752.png)
+
+_Placement tree showing bin placement among closely related Archaea. The NJ tree was produced with support values from 100 bootstraps._
+
+We can see that the concatenation agree with good support that the oxic D1 sample RR4342129 bin 2 places close to Nitrosopumilus sp. and is related to a hypoxic D3 sample RR4342133 bin. Of the remaining bins the simple tree does not resolve the placement well but 4 of the 5 bins are attracted to the  Nitrosopumilus taxon.
+
+The extra analysis project seems to have reached both targets of supporting the chosen annotation and improving it for a few bins but also resulted in a geolocation result.
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -431,3 +438,6 @@ A test Blastp [33] protein local alignment with a bin L3 resulting in a lucky su
 31. https://galaxyproject.org/learn/datatypes/
 32. http://software.broadinstitute.org/software/igv/LoadData
 33. https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE=Proteins&PROGRAM=blastp&RUN_PSIBLAST=on
+34. https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/blob/main/analyses/09_refineID/Archaea_L3_blastp_test_top_hit.PNG
+35. https://mafft.cbrc.jp/alignment/server/
+36. Katoh et al. (2005) describes G-INS-i, L-INS-i, E-INS-i and Mafft-homologs.
