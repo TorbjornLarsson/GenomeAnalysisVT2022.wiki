@@ -14,15 +14,11 @@ After assembly we want to label the assembled contigs according to organism by b
 
 Annotation will give annotation of the predicted transcripts (CDS, rRNA, tRNA, tmRNA, misc_RNA) for each bin. Since we don't do eukaryotes we don't have problems with introns and transcript variants but it remains likely that housekeeping genes are more reliable annotations.
 
-For phylogenetic placement choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked after running a project clean.
+For phylogenetic placement choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked.
 
 A powerful way to know more about a sampled metagenomic community is to align transcript reads against aligned bin contigs.
 
-The read statistics spread as one could expect between parts of percent to several percent over the tens of bins in each sample. One benefit of studying the prokaryotic genomes is that the genomes are dense and for the genes without splice variants that combine to degrade the mapped read counts.
-
-To get more detailed information about gene expression we can count the reads that map to genes. But With low counts we can't easily or at all tell statistically significant differences between samples. 
-
-About half of the aligned reads mapped to genes in these dense genomes prokaryote contigs. The remaining reads can be non-annotated genes, random matches, et cetera.
+To get more detailed information about gene expression we can count the reads that map to genes. But with low counts we can't easily or at all tell statistically significant differences between samples. 
 
 A selected assembled genome was used to refine taxonomic ID. Syntenic genes and mapped alignment was used to make sure of a tree. A simple NJ guide tree with 100 bootstraps to estimate support was produced.
 
