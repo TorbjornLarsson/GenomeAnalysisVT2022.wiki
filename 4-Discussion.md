@@ -32,7 +32,7 @@ Refined annotation was made in eggNOGmapper. The taxon name name hinted at nitro
 
 The project opened an inadvertent black box since the time hadn't allowed much context checking. Nitrosopumilus maritimus, related to the Nitrosopumilus sp. annotation, is extremely common and important for nitrogen cycle. It was the first isolated Thaumarchaeota, and is among the smallest identified organisms.
 
-![Nitrosopumilus_maritimus](https://user-images.githubusercontent.com/25792353/169308880-2c22b32e-070b-4333-8697-79efcb65b767.png)
+![Nitrosopumilus_maritimus](https://user-images.githubusercontent.com/25792353/169310667-1980fd48-c128-455a-93e9-96cb1eb14a86.png)
 
 # Pipelines and scripts improvements
 
