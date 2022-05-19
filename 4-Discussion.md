@@ -8,7 +8,7 @@ The further workflow as sketched in https://github.com/TorbjornLarsson/GenomeAna
 
 As discussed in the paper the assembly and binning can be iterated to improve quality. Luckily there was signal among the noise even in a basic workflow.
 
-The technical discussion is detailed in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki/2-Materials-and-methods and need not be repeated.
+The technical discussion is in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki/2-Materials-and-methods.
 
 # Biology summary
 
