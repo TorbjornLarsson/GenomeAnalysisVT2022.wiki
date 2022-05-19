@@ -2,13 +2,11 @@ Summary and improvements discussion
 
 # Workflow summary
 
-We need to assess the data and its quality of the data before further processing. 
+We always need to assess the data and its quality of the data before further processing. 
 
-The further workflow as sketched in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#analyses is self explanatory for assembly or expression analysis while allowing for some flexibility.
+The further workflow as sketched in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#analyses is fairly self explanatory for assembly or expression analysis while allowing for some flexibility. For a technical discussion see https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki/2-Materials-and-methods.
 
 As discussed in the paper the assembly and binning can be iterated to improve quality. Luckily there was signal among the noise even in a basic workflow.
-
-The technical discussion is in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki/2-Materials-and-methods.
 
 # Biology summary
 
