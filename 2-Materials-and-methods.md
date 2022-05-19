@@ -395,7 +395,7 @@ The tentative plan was to produce a simple and by necessity still coarse localiz
 
 A test Blastp [33] protein local alignment with the RR4342129 bin 2 L3 resulted in a lucky support of Nitrosopumilus as well as a refinement since the top hit at 100 % identity came from a similar metagenome study of nitrification by Thaumarcheota in the same geographical area [34]. After exclusion of incomplete genomes the concatenation contained 5 bins, 4 Nitrosopumilus, 3 other Thaumarchaeota and 1 Methanobrevibacter outgroup. To accommodate gaps the alignment was done on a web site [35] with MAFFT L-INS-i [36] and with a good alignment a simple NJ guide tree with 100 bootstraps to estimate support was produced by the site post-processing software.
 
-The site default settings were used apart from choosing the MAFFT command and the nootstrap option for the guide tree. The MAFFT call is shown below.
+The site default settings were used apart from choosing the MAFFT command and the nootstrap option for the tree. The MAFFT call is shown below.
 
 ```
 % mafft --reorder --maxiterate 2 --retree 1 --localpair input
@@ -403,7 +403,7 @@ The site default settings were used apart from choosing the MAFFT command and th
 
 ![image](https://user-images.githubusercontent.com/25792353/169111121-6aa5fd0b-dd8f-4b29-b24b-512897961752.png)
 
-_Guide tree with bin placement among closely related Archaea. The NJ tree was produced with support values from 100 bootstraps._
+_Sparse local tree with bin placement among closely related Archaea. The NJ tree was produced with support values from 100 bootstraps._
 
 We can see that the concatenation agree with good support that the oxic D1 sample RR4342129 bin 2 places close to Nitrosopumilus sp. and is related to a hypoxic D3 sample RR4342133 bin. Of the remaining bins the simple tree does not resolve the placement well but 4 of the 5 bins are attracted to the  Nitrosopumilus taxon.
 
