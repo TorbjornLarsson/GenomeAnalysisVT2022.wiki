@@ -34,6 +34,8 @@ The project opened an inadvertent black box since the time hadn't allowed much c
 
 ![Nitrosopumilus_maritimus](https://user-images.githubusercontent.com/25792353/169310667-1980fd48-c128-455a-93e9-96cb1eb14a86.png)
 
+_Nitrosopumilus maritimus [unknown source].
+
 # Pipelines and scripts improvements
 
 Github has implemented two-way and NCBI commercial 3d party login procedures.
