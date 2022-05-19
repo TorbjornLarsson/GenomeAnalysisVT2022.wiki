@@ -190,7 +190,7 @@ _RR4342129 assembly final contig traversal graph_
 _RRR4342133 assembly final contig traversal graph_
 
 # Binning
-After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. MetaBAT is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique teranucleotide frequency and depth.
+After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. MetaBAT is software for metagenome binning that has good performance [20] and MetaBAT 2 does most of its own optimization [21]. It relies on contig coverage as well as a short k-mer statistics of 4 nucleotides [22]. By using tetranucleotides it gets what has been found to be distinctive compositional differences for binning and by using coverage depth it gets an informative proxy for abundance, each bin should have unique tetranucleotide frequency and depth.
 
 Binning was done each assembly at a time in two scripts due to issues with lack of disk space. The code below shows the MetaBAT call in the bash script. Two threads were used, the -m option takes the filtered contigs lengths into consideration, and we want a verbose log as well as the unbinned contigs.
 ```
