@@ -414,7 +414,7 @@ Based on the refined ID two selected bins that represent the D1 oxic respectivel
 
 The functional annotations for both bins show several proteins that are involved in use of ammonia as nitrogen source.
 
-Both the refined ID and refined annotation were supported by species descriptions [42].
+Both the refined ID and refined annotation were supported by species descriptions [42]. They are very common while playing a huge role in the nitrogen cycle and can survive with minimal resources, including the possibility that they generate oxygen during hypoxia [43]. 
 
 # References
 1. http://www.ncbi.nlm.nih.gov/sra
@@ -470,3 +470,4 @@ Both the refined ID and refined annotation were supported by species description
 41. Prodigal: prokaryotic gene recognition and translation initiation site identification.
     Hyatt et al. 2010. BMC Bioinformatics 11, 119. https://doi.org/10.1186/1471-2105-11-119.
 42. https://en.wikipedia.org/wiki/Nitrosopumilus
+43. https://www.science.org/doi/10.1126/science.abe6733
