@@ -16,7 +16,7 @@ Annotation will give annotation of the predicted transcripts (CDS, rRNA, tRNA, t
 
 For phylogenetic placement choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked.
 
-A powerful way to know more about a sampled metagenomic community is to align transcript reads against aligned bin contigs.
+A powerful way to know more about a sampled metagenomic community is to align transcript reads against bin contigs.
 
 To get more detailed information about gene expression we can count the reads that map to genes. But with low counts we can't easily or at all tell statistically significant differences between samples. 
 
