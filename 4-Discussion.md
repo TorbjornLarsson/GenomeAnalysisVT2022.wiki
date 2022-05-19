@@ -2,27 +2,9 @@ Summary and improvements discussion
 
 # Workflow summary
 
-We need to assess the data and its quality of the data before further processing. In the paper several passes of filtering out low quality DNA reads were done at the trimming. This also allow for checking GC content, where a broad peak could be taken as further evidence of good quality. 
+We need to assess the data and its quality of the data before further processing. The further workflow as sketched in https://github.com/TorbjornLarsson/GenomeAnalysisVT2022/wiki#analyses is self explanatory for assembly or expression analysis while allowing for some flexibility.
 
-Trimming the RNA reads is generally recommended. The correct adapter to trim paired-end reads against can be fetched from the Trimmomatic git. In general the trimming thightens the quality and length distributions as we expected the trimming software to do.
-
-After trimming and quality control we can proceed to DNA paired-end read assembly. Assembly is often analyzed as a graph problem of traversal. The traversal graphs can be visualized. Due to the assembly sizes the project run into repeated memory issues before an improved samtools pipeline was made.
-
-The metagenome assembly evaluation tool generates metrics and various visualization on read coverage and contig alignments based on databases such as the default SILVA 16S rRNA database. Of interesting figures we can look at the read recruitment curve and the sample GC content comparisons. Most assemblies will have many small contigs because of sequencing errors or other artifacts so number of contigs and non-skewed size distribution measures can be misleading estimates of contiguity. A better measure is the N50 size, the minimum contig length in the set of contigs that comprise over half the assembly, which is a weighted median contig size. A simple likelihood measure is the number of correctly aligned reads, naively correlating to the amount of information that is explained. 
-
-After assembly we want to label the assembled contigs according to organism by binning them. This should give us some degree of representation of their genomes. Useful bins would be estimated against completeness and contamination, using Lineage-specific marker genes to do the estimates.
-
-Annotation will give annotation of the predicted transcripts (CDS, rRNA, tRNA, tmRNA, misc_RNA) for each bin. Since we don't do eukaryotes we don't have problems with introns and transcript variants but it remains likely that housekeeping genes are more reliable annotations.
-
-For phylogenetic placement choosing any partition between Archaea and Bacteria annotations should give the same result, which was checked.
-
-A powerful way to know more about a sampled metagenomic community is to align transcript reads against bin contigs.
-
-To get more detailed information about gene expression we can count the reads that map to genes. But with low counts we can't easily or at all tell statistically significant differences between samples. 
-
-A selected assembled genome was used to refine taxonomic ID. Syntenic genes and mapped alignment was used to make sure of a tree. A simple NJ guide tree with 100 bootstraps to estimate support was produced.
-
-Functional annotations were improved to show annotations of protein function.
+As discussed in the paper the assembly and binning can be iterated to improve quality. Luckily there was signal among the noise even in a basic workflow.
 
 # Biology summary
 
