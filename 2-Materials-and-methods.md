@@ -266,7 +266,7 @@ The differences in COG annotations between Archaea and Bacteria is naturally sta
 # Phylogenetics
 The coarse phylogenetic trees that were produced by CheckM supplementary commands were run through a local analysis using FigTree. A FigTree image can be downloaded from its GitHub repository and starting the program will initiate a necessary JME download if not already installed.
 
-The code below shows the supplemtary CheckM call in the bash script, the output folder is the one specified during lineage_:wf pipeline tree command. For the output -o we want the genome tree in Newick format decorated with taxonomy strings.
+The code below shows the supplementary CheckM call in the bash script, the output folder is the one specified during lineage_:wf pipeline tree command. For the output -o we want the genome tree in Newick format decorated with taxonomy strings.
 
 ```
 checkm tree_qa \
